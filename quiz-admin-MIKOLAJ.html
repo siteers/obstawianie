@@ -8,6 +8,8 @@
 body { font-family: sans-serif; background: #0c1914; color: #fff; padding: 20px; max-width: 900px; margin: 0 auto; }
 .box { background: #142a21; padding: 20px; border-radius: 16px; margin-bottom: 20px; border: 2px solid #d4af37; box-shadow: 0 8px 25px rgba(0,0,0,0.5); }
 .box.troll-box { background: #111827; border: 2px solid #00d4ff; box-shadow: 0 0 25px rgba(0,212,255,0.22); }
+.box.bartus-box { background: linear-gradient(155deg, #2d0c14 0%, #17271d 100%); border: 2px solid #ffd700; box-shadow: 0 0 25px rgba(255,215,0,0.28); transition: 0.3s; }
+.box.bartus-box.active-now { border-color: #fff; box-shadow: 0 0 32px rgba(255,215,0,0.75); }
 h3 { margin-top: 0; color: #ffd700; text-transform: uppercase; font-size: 16px; letter-spacing: 1px; }
 button { background: #00d4ff; border: none; padding: 12px 18px; font-weight: 900; border-radius: 10px; cursor: pointer; font-size: 14px; margin: 5px 5px 5px 0; text-transform: uppercase; transition: 0.2s; color: #000; }
 button:active { transform: scale(0.95); }
@@ -16,6 +18,7 @@ button.red { background: #d62828; color: #fff; border: 1px solid #ffd700; }
 button.green { background: #2dc653; color: #000; }
 button.gold { background: #ffd700; color: #000; }
 button.purple { background: #a855f7; color: #fff; }
+button.dark-btn { background: #0f172a; color: #ffd700; border: 1px solid #ffd700; }
 select, input[type="text"], input[type="number"] { padding: 12px; font-size: 15px; margin-right: 10px; border-radius: 8px; background: #fff; color: #000; font-weight: bold; margin-bottom: 8px; width: 100%; max-width: 520px; box-sizing: border-box; }
 .status-banner { background: #07140f; border-left: 5px solid #2dc653; padding: 12px; font-size: 14px; font-weight: bold; color: #2dc653; margin-top: 15px; border-radius: 6px; }
 .error-banner { background: #300; border-left: 5px solid #ff4757; padding: 12px; font-size: 14px; font-weight: bold; color: #ff4757; margin-top: 10px; border-radius: 6px; display: none; }
@@ -38,6 +41,39 @@ select, input[type="text"], input[type="number"] { padding: 12px; font-size: 15p
 .track-badge.done { border-color: #2dc653; color: #2dc653; }
 .key-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 15px; padding-top: 12px; border-top: 1px dashed #2d4a3e; }
 .key-row input[type="text"] { max-width: 320px; margin-bottom: 0; border: 2px solid #ffd700; background: #081c15; color: #ffd700; text-transform: uppercase; }
+
+/* STYLE PANELU MISJI BARTUSIA */
+.bartus-step-row {
+display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+background: rgba(0,0,0,0.38); border: 1px solid rgba(255,215,0,0.35);
+border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
+}
+.bartus-step-row.step-active {
+border-color: #ffd700; background: rgba(255,215,0,0.14);
+box-shadow: 0 0 15px rgba(255,215,0,0.3);
+}
+.bartus-step-label {
+font-size: 13px; font-weight: 900; color: #ffd700; min-width: 175px; text-transform: uppercase;
+}
+.bartus-tasks-grid {
+display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+gap: 10px; width: 100%; margin-top: 8px;
+}
+.bartus-task-btn {
+padding: 14px 12px; border-radius: 12px; font-size: 13px; font-weight: 900;
+background: #1f2937; color: #fde68a; border: 2px solid #ffd700; margin: 0;
+text-align: center; line-height: 1.35;
+}
+.bartus-task-btn.done {
+background: linear-gradient(135deg, #22c55e, #16a34a);
+color: #000; border-color: #fff;
+box-shadow: 0 0 16px rgba(45, 198, 83, 0.75);
+}
+.bartus-live-pill {
+background: rgba(0,0,0,0.65); border-left: 4px solid #ffd700;
+padding: 10px 12px; border-radius: 8px; font-size: 13px;
+font-weight: bold; color: #fde68a; margin-bottom: 12px;
+}
 </style>
 </head>
 <body>
@@ -90,12 +126,13 @@ select, input[type="text"], input[type="number"] { padding: 12px; font-size: 15p
 </div>
 
 <div class="box">
-<h3>KROK 2: STEROWANIE ETAPAMI SKARBCA MIKOŁAJA (1 - 8)</h3>
+<h3>KROK 2: STEROWANIE ETAPAMI SKARBCA MIKOŁAJA (1 - 8 + MISJA BARTUSIA)</h3>
 <select id="stageSel">
 <option value="1">ETAP 1: Foto-Zwiad (Po 3 zdjęcia na osobę -> Akceptacja Wujka)</option>
 <option value="2">ETAP 2: Hymn z Bartusiem (Nagrywanie 1. zwrotki i refrenu)</option>
 <option value="3">ETAP 3: Zamarznięte Sanie (Trzęsienie telefonami / lód 2500/os.)</option>
 <option value="4">ETAP 4: Poszukiwacze Tajnych Kodów w Domu (12 zagadek)</option>
+<option value="4.5">⭐ MISJA SPECJALNA BARTUSIA (Między 4 a 5 ryglem — 3 filmiki + zadania)</option>
 <option value="5">ETAP 5: Świąteczna Rozgrzewka Umysłów (Quiz z karą 20s)</option>
 <option value="6">ETAP 6: Tajny Szyfr Kolorów Elfów (Simon Says 7/8/9)</option>
 <option value="7">ETAP 7: Tankowanie Sań Mikołaja (20s po lektorze)</option>
@@ -106,6 +143,54 @@ select, input[type="text"], input[type="number"] { padding: 12px; font-size: 15p
 <button type="button" class="purple" onclick="window.triggerGrandFinale()">🏆 OTWÓRZ SKARBIEC (SEKWENCJA NAPIĘCIA + FINAŁ)</button>
 <div class="status-banner" id="adminStatus">⏳ Ładowanie systemu Mikołajkowego...</div>
 <div class="error-banner" id="errorBox"></div>
+</div>
+
+<!-- PANEL SPECJALNEJ MISJI BARTUSIA (MIĘDZY 4 A 5 RYGLEM) -->
+<div class="box bartus-box" id="bartusControlBox">
+<h3>⭐ SPECJALNA MISJA BARTUSIA (MIĘDZY 4 A 5 RYGLEM) 🎅</h3>
+<div class="bartus-live-pill" id="bartusLiveStatus">⏳ Status Misji Bartusia: Oczekuje (uruchamia się po 4. ryglu albo ręcznie poniższymi przyciskami)</div>
+
+<div class="bartus-step-row" id="bRow-loading">
+<span class="bartus-step-label">📡 KROK 1: UWAGA BARTUSIA</span>
+<button type="button" class="gold" onclick="window.startBartusLoading()">📡 ODPAL EKRAN ŁADOWANIA WIADOMOŚCI (ZWOŁAJ BARTUSIA)</button>
+</div>
+
+<div class="bartus-step-row" id="bRow-v1">
+<span class="bartus-step-label">🎬 KROK 2: VIDEO 1</span>
+<button type="button" class="green" onclick="window.playBartusVideo(1)">▶️ ODTWÓRZ VIDEO 1 (CZY JEST BARTUŚ?)</button>
+<button type="button" class="dark-btn" onclick="window.playBartusVideo(1)">🔁 POWTÓRZ VIDEO 1</button>
+</div>
+
+<div class="bartus-step-row" id="bRow-v2">
+<span class="bartus-step-label">🎬 KROK 3: VIDEO 2</span>
+<button type="button" class="green" onclick="window.playBartusVideo(2)">▶️ ODTWÓRZ VIDEO 2 (3 ZADANIA)</button>
+<button type="button" class="dark-btn" onclick="window.playBartusVideo(2)">🔁 POWTÓRZ VIDEO 2</button>
+</div>
+
+<div class="bartus-step-row" id="bRow-tasks" style="flex-direction:column; align-items:flex-start;">
+<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; width:100%;">
+<span class="bartus-step-label">🎯 KROK 4: 3 ZADANIA</span>
+<button type="button" class="gold" onclick="window.showBartusTasks()">📺 POKAŻ TABLICĘ 3 ZADAŃ NA TV</button>
+<button type="button" class="dark-btn" onclick="window.completeAllBartusTasks()">✅ ZALICZ WSZYSTKIE 3</button>
+<button type="button" class="red" style="padding:8px 12px; font-size:12px;" onclick="window.resetBartusTasks()">↩️ WYZERUJ PTASZKI</button>
+</div>
+<div class="bartus-tasks-grid">
+<button type="button" class="bartus-task-btn" id="btnBartusT1" onclick="window.toggleBartusTask('t1')">🖐️ 1. PIĄTKI WSZYSTKIM<br>⬜ DO ZROBIENIA</button>
+<button type="button" class="bartus-task-btn" id="btnBartusT2" onclick="window.toggleBartusTask('t2')">🦘 2. 10 SKOKÓW NA 1 NODZE<br>⬜ DO ZROBIENIA</button>
+<button type="button" class="bartus-task-btn" id="btnBartusT3" onclick="window.toggleBartusTask('t3')">🏋️ 3. 10 PRZYSIADÓW<br>⬜ DO ZROBIENIA</button>
+</div>
+</div>
+
+<div class="bartus-step-row" id="bRow-v3">
+<span class="bartus-step-label">🎬 KROK 5: VIDEO 3</span>
+<button type="button" class="green" onclick="window.playBartusVideo(3)">▶️ ODTWÓRZ VIDEO 3 (PREZENT I POŻEGNANIE)</button>
+<button type="button" class="dark-btn" onclick="window.playBartusVideo(3)">🔁 POWTÓRZ VIDEO 3</button>
+</div>
+
+<div class="bartus-step-row" id="bRow-next">
+<span class="bartus-step-label">🚀 KROK 6: POWRÓT DO GRY</span>
+<button type="button" class="purple" style="flex:1; min-width:260px;" onclick="window.finishBartusToStage5()">➡️ ZAKOŃCZ MISJĘ BARTUSIA → WRÓĆ DO RESZTY NA 5. RYGIEL</button>
+</div>
 </div>
 
 <!-- PANEL WERYFIKACJI ZDJĘĆ (ETAP 1) -->
@@ -236,6 +321,10 @@ tapsTarget: activeList.length * 75,
 tapsStartTime: 0,
 holdMap: { Lila: false, Kaja: false, Darek: false, Jas: false },
 holdRemainingMs: 60000,
+bartusDone: false,
+bartusTasks: { t1: false, t2: false, t3: false },
+bartusTick: 0,
+bartusPlayTick: 0,
 fakeAutoLagAt7: autoLag,
 fakeAutoStartStage1: autoStart1,
 fakeR1Answers: {},
@@ -290,6 +379,79 @@ status: "idle",
 speechTick: Date.now()
 });
 statusEl.innerText = "🎅 Przełączono na prawdziwy ekran startowy Misji Mikołajkowej!";
+};
+
+// ============================================================================
+// STEROWANIE SPECJALNĄ MISJĄ BARTUSIA (MIĘDZY 4 A 5 RYGLEM)
+// ============================================================================
+window.startBartusLoading = async () => {
+const activeList = getSelectedActivePlayers();
+const holder = getKeyHolderValue();
+document.getElementById('stageSel').value = "4.5";
+await updateDoc(stateRef, {
+stage: 4,
+status: "bartus_loading",
+activePlayers: activeList,
+keyHolder: holder,
+bartusDone: false,
+bartusTasks: { t1: false, t2: false, t3: false },
+bartusTick: Date.now(),
+speechTick: Date.now()
+});
+statusEl.innerText = "📡 MISJA BARTUSIA: Ekran ładowania na TV! Zwołaj Bartusia, a gdy będzie gotowy, kliknij VIDEO 1.";
+};
+
+window.playBartusVideo = async (vidNum) => {
+const statusName = vidNum === 1 ? "bartus_video1" : (vidNum === 2 ? "bartus_video2" : "bartus_video3");
+const payload = {
+stage: 4,
+status: statusName,
+bartusPlayTick: Date.now()
+};
+if (vidNum === 3) payload.bartusDone = true;
+await updateDoc(stateRef, payload);
+statusEl.innerText = "🎬 MISJA BARTUSIA: Odtwarzanie bartus_" + vidNum + ".mp4 na TV! Możesz powtórzyć albo przejść do kolejnego kroku.";
+};
+
+window.showBartusTasks = async () => {
+const curTasks = (currentState && currentState.bartusTasks) ? currentState.bartusTasks : { t1: false, t2: false, t3: false };
+await updateDoc(stateRef, {
+stage: 4,
+status: "bartus_tasks",
+bartusTasks: curTasks
+});
+statusEl.innerText = "🎯 MISJA BARTUSIA: Na TV świeci tablica 3 obrazkowych zadań! Odhaczaj ptaszki poniżej na żywo.";
+};
+
+window.toggleBartusTask = async (taskKey) => {
+const cur = (currentState && currentState.bartusTasks)
+? { t1: Boolean(currentState.bartusTasks.t1), t2: Boolean(currentState.bartusTasks.t2), t3: Boolean(currentState.bartusTasks.t3) }
+: { t1: false, t2: false, t3: false };
+cur[taskKey] = !cur[taskKey];
+await updateDoc(stateRef, {
+stage: 4,
+status: "bartus_tasks",
+bartusTasks: cur
+});
+};
+
+window.completeAllBartusTasks = async () => {
+await updateDoc(stateRef, {
+stage: 4,
+status: "bartus_tasks",
+bartusTasks: { t1: true, t2: true, t3: true }
+});
+};
+
+window.resetBartusTasks = async () => {
+await updateDoc(stateRef, {
+bartusTasks: { t1: false, t2: false, t3: false }
+});
+};
+
+window.finishBartusToStage5 = async () => {
+await updateDoc(stateRef, { bartusDone: true });
+await window.startSelectedStage(5);
 };
 
 export const STAGE1_PHOTOS = {
@@ -393,6 +555,10 @@ tapsTarget: 300,
 tapsStartTime: 0,
 holdMap: { Lila: false, Kaja: false, Darek: false, Jas: false },
 holdRemainingMs: 60000,
+bartusDone: false,
+bartusTasks: { t1: false, t2: false, t3: false },
+bartusTick: 0,
+bartusPlayTick: 0,
 speechTick: Date.now()
 });
 statusEl.innerText = "✅ Misja zresetowana! Wybierz Etap 1 i kliknij URUCHOM WYBRANY ETAP (lub kliknij KROK 0, aby odpalić zmyłkę).";
@@ -429,7 +595,12 @@ return pool;
 }
 
 window.startSelectedStage = async (forcedStageNum) => {
-const stNum = forcedStageNum || parseInt(document.getElementById('stageSel').value) || 1;
+const rawSel = forcedStageNum !== undefined ? String(forcedStageNum) : document.getElementById('stageSel').value;
+if (rawSel === "4.5") {
+await window.startBartusLoading();
+return;
+}
+const stNum = parseInt(rawSel, 10) || 1;
 document.getElementById('stageSel').value = String(stNum);
 const activeList = getSelectedActivePlayers();
 const holder = getKeyHolderValue();
@@ -484,6 +655,7 @@ status: "stage5_active",
 activePlayers: activeList,
 keyHolder: holder,
 stepProgress: resetProg,
+bartusDone: true,
 speechTick: Date.now()
 });
 } else if (stNum === 6) {
@@ -527,6 +699,19 @@ speechTick: Date.now()
 
 window.forceNextStage = async () => {
 const cur = (currentState && currentState.stage) ? currentState.stage : 0;
+const stStr = (currentState && currentState.status) ? currentState.status : "";
+
+if (stStr === "bartus_loading") { await window.playBartusVideo(1); return; }
+if (stStr === "bartus_video1") { await window.playBartusVideo(2); return; }
+if (stStr === "bartus_video2") { await window.showBartusTasks(); return; }
+if (stStr === "bartus_tasks") { await window.playBartusVideo(3); return; }
+if (stStr === "bartus_video3") { await window.finishBartusToStage5(); return; }
+
+if (cur === 4 && !(currentState && currentState.bartusDone)) {
+await window.startBartusLoading();
+return;
+}
+
 if (cur >= 8) {
 await window.triggerGrandFinale();
 } else {
@@ -615,6 +800,7 @@ onSnapshot(stateRef, (snap) => {
 if (!snap.exists()) return;
 currentState = snap.data();
 const st = currentState.stage || 0;
+const curStatus = currentState.status || "idle";
 const prog = currentState.stepProgress || {};
 const activeList = currentState.activePlayers || ["Lila", "Kaja", "Darek", "Jas"];
 
@@ -629,18 +815,70 @@ if (el) el.innerText = (prog[p] || 0) + "/3";
 });
 
 const curHolder = (currentState.keyHolder || "W KIESZENI U WUJKA").toUpperCase();
-const isTrollMode = (currentState.status || "").startsWith("fake_") || (currentState.status || "").startsWith("troll_");
+const isTrollMode = curStatus.startsWith("fake_") || curStatus.startsWith("troll_");
+const isBartusMode = curStatus.startsWith("bartus_");
 if (isTrollMode) {
 const ansCnt = Object.keys(currentState.fakeR1Answers || {}).length;
-statusEl.innerText = "🎭 TRYB ZMYŁKI: " + currentState.status + " | Odpowiedzi R1: " + ansCnt + "/" + activeList.length + " | Aktywni: " + activeList.join(", ");
+statusEl.innerText = "🎭 TRYB ZMYŁKI: " + curStatus + " | Odpowiedzi R1: " + ansCnt + "/" + activeList.length + " | Aktywni: " + activeList.join(", ");
+} else if (isBartusMode) {
+const bt = currentState.bartusTasks || {};
+const bCnt = (bt.t1 ? 1 : 0) + (bt.t2 ? 1 : 0) + (bt.t3 ? 1 : 0);
+statusEl.innerText = "⭐ MISJA BARTUSIA AKTYWNA | Faza: " + curStatus + " | Zadania: " + bCnt + "/3";
 } else {
-statusEl.innerText = "🎄 Etap: " + st + "/8 | Status: " + currentState.status + " | Aktywni: " + activeList.join(", ") + " | 🔑 Klucz: " + curHolder;
+statusEl.innerText = "🎄 Etap: " + st + "/8 | Status: " + curStatus + " | Aktywni: " + activeList.join(", ") + " | 🔑 Klucz: " + curHolder;
+}
+
+// AKTUALIZACJA PANELU MISJI BARTUSIA
+const bBox = document.getElementById('bartusControlBox');
+if (bBox) bBox.classList.toggle('active-now', isBartusMode || (st === 4 && curStatus === 'stage_complete'));
+
+const bTasks = currentState.bartusTasks || { t1: false, t2: false, t3: false };
+const bDoneCount = (bTasks.t1 ? 1 : 0) + (bTasks.t2 ? 1 : 0) + (bTasks.t3 ? 1 : 0);
+const bLive = document.getElementById('bartusLiveStatus');
+if (bLive) {
+if (curStatus === "bartus_loading") bLive.innerText = "📡 AKTYWNE: Ekran ładowania wiadomości dla Bartusia! Gdy skupi uwagę, kliknij KROK 2 (VIDEO 1).";
+else if (curStatus === "bartus_video1") bLive.innerText = "🎬 AKTYWNE: VIDEO 1 (Mikołaj pyta o Bartusia + stop-klatka). Możesz powtórzyć lub przejść na VIDEO 2!";
+else if (curStatus === "bartus_video2") bLive.innerText = "🎬 AKTYWNE: VIDEO 2 (3 zadania). Możesz powtórzyć lub pokazać TABLICĘ 3 ZADAŃ!";
+else if (curStatus === "bartus_tasks") bLive.innerText = "🎯 AKTYWNE: TABLICA 3 ZADAŃ NA TV (" + bDoneCount + "/3 zaliczone). Gdy Bartuś zrobi wszystko, kliknij VIDEO 3!";
+else if (curStatus === "bartus_video3") bLive.innerText = "🎬 AKTYWNE: VIDEO 3 (Prezent i pożegnanie + fajerwerki). Możesz powtórzyć lub wrócić na 5. RYGIEL!";
+else if (st === 4 && curStatus === "stage_complete") bLive.innerText = "🔔 4. RYGIEL ODBLOKOWANY! Kliknij KROK 1 powyżej (albo przycisk na telefonie graczy), aby odpalić Misję Bartusia!";
+else if (currentState.bartusDone) bLive.innerText = "🏆 Złoty Rygiel Bartusia ZALICZONY! (W razie potrzeby możesz zawsze odpalić dowolny krok ponownie).";
+else bLive.innerText = "⏳ Oczekuje na zakończenie 4. rygla (możesz też przetestować dowolny krok od razu).";
+}
+
+const rowMap = {
+'bRow-loading': curStatus === 'bartus_loading',
+'bRow-v1': curStatus === 'bartus_video1',
+'bRow-v2': curStatus === 'bartus_video2',
+'bRow-tasks': curStatus === 'bartus_tasks',
+'bRow-v3': curStatus === 'bartus_video3',
+'bRow-next': curStatus === 'bartus_video3'
+};
+Object.entries(rowMap).forEach(([id, on]) => {
+const r = document.getElementById(id);
+if (r) r.classList.toggle('step-active', on);
+});
+
+const bBtn1 = document.getElementById('btnBartusT1');
+const bBtn2 = document.getElementById('btnBartusT2');
+const bBtn3 = document.getElementById('btnBartusT3');
+if (bBtn1) {
+bBtn1.classList.toggle('done', Boolean(bTasks.t1));
+bBtn1.innerHTML = '🖐️ 1. PIĄTKI WSZYSTKIM<br>' + (bTasks.t1 ? '✅ ZALICZONE!' : '⬜ DO ZROBIENIA');
+}
+if (bBtn2) {
+bBtn2.classList.toggle('done', Boolean(bTasks.t2));
+bBtn2.innerHTML = '🦘 2. 10 SKOKÓW NA 1 NODZE<br>' + (bTasks.t2 ? '✅ ZALICZONE!' : '⬜ DO ZROBIENIA');
+}
+if (bBtn3) {
+bBtn3.classList.toggle('done', Boolean(bTasks.t3));
+bBtn3.innerHTML = '🏋️ 3. 10 PRZYSIADÓW<br>' + (bTasks.t3 ? '✅ ZALICZONE!' : '⬜ DO ZROBIENIA');
 }
 
 // 1. ZDJĘCIA
 const photoBox = document.getElementById('photoReviewBox');
 const photoGrid = document.getElementById('photoGrid');
-if (st === 1) {
+if (st === 1 && !isBartusMode) {
 photoBox.style.display = 'block';
 photoGrid.innerHTML = "";
 const photos = currentState.photos || {};
@@ -664,7 +902,7 @@ photoBox.style.display = 'none';
 
 // 2. HYMN
 const hymnBox = document.getElementById('hymnControlBox');
-if (st === 2) {
+if (st === 2 && !isBartusMode) {
 hymnBox.style.display = 'block';
 const tracks = currentState.audioTracks || {};
 const statusDiv = document.getElementById('hymnTracksStatus');
@@ -686,7 +924,7 @@ if (tracks[p + "_2"]) totalRecorded++;
 if (tracks[p + "_3"]) totalRecorded++;
 });
 
-if (currentState.status === "stage2_play") {
+if (curStatus === "stage2_play") {
 btn.disabled = true;
 btn.innerText = "🎶 ODTWARZANIE HYMNU W TOKU...";
 } else {
@@ -699,7 +937,7 @@ hymnBox.style.display = 'none';
 
 // 3. LÓD
 const iceBox = document.getElementById('iceControlBox');
-if (st === 3) {
+if (st === 3 && !isBartusMode) {
 iceBox.style.display = 'block';
 const iceProg = document.getElementById('iceProgressAdmin');
 if (iceProg) {
@@ -710,7 +948,7 @@ iceBox.style.display = 'none';
 }
 
 // ŚCIĄGAWKA KODÓW (ETAP 4 i 5)
-document.getElementById('cheatBox').style.display = (st === 4 || st === 5) ? 'block' : 'none';
+document.getElementById('cheatBox').style.display = ((st === 4 || st === 5) && !isBartusMode) ? 'block' : 'none';
 });
 </script>
 </body>
