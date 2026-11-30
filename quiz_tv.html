@@ -78,11 +78,11 @@ body.shake-screen { animation: screenShake 0.65s cubic-bezier(.36,.07,.19,.97) b
 .timer-box { position: absolute; top: 1.5vw; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.9); border: 0.3vw solid var(--cyan); border-radius: 50%; width: 7.2vw; height: 7.2vw; display: none; align-items: center; justify-content: center; font-size: 2.7vw; font-weight: 900; color: #fff; box-shadow: 0 0 1.5vw rgba(0, 212, 255, 0.4); z-index: 100; margin: 0 !important; }
 .timer-alert { border-color: var(--error) !important; color: var(--error) !important; box-shadow: 0 0 2.5vw rgba(255, 71, 87, 0.8) !important; animation: pulseTimer 0.5s infinite !important; }
 
-.score-corner { position: absolute; width: 15vw; background: rgba(0,0,0,0.85); border: 0.2vw solid var(--cyan); border-radius: 1vw; padding: 0.9vw 1vw; text-align: center; box-shadow: 0 0 1.5vw rgba(0, 212, 255, 0.2); transition: all 0.3s; z-index: 20; box-sizing: border-box; }
-.top-left { top: 1.5vw; left: 1.5vw; } .top-right { top: 1.5vw; right: 1.5vw; }
-.bottom-left { bottom: 1.5vw; left: 1.5vw; } .bottom-right { bottom: 1.5vw; right: 1.5vw; }
-.player-header-row { display: flex; align-items: center; justify-content: center; gap: 0.65vw; }
-.corner-avatar { width: 3vw; height: 3vw; border-radius: 50%; object-fit: cover; border: 0.18vw solid var(--gold); box-shadow: 0 0 0.8vw rgba(212,175,55,0.5); display: none; flex-shrink: 0; background: #111; }
+.score-corner { position: absolute; width: 16.2vw; background: rgba(0,0,0,0.85); border: 0.2vw solid var(--cyan); border-radius: 1vw; padding: 0.9vw 1vw; text-align: center; box-shadow: 0 0 1.5vw rgba(0, 212, 255, 0.2); transition: all 0.3s; z-index: 20; box-sizing: border-box; }
+.top-left { top: 1.5vw; left: 1.2vw; } .top-right { top: 1.5vw; right: 1.2vw; }
+.bottom-left { bottom: 1.5vw; left: 1.2vw; } .bottom-right { bottom: 1.5vw; right: 1.2vw; }
+.player-header-row { display: flex; align-items: center; justify-content: center; gap: 0.75vw; }
+.corner-avatar { width: 4.5vw; height: 4.5vw; border-radius: 50%; object-fit: cover; border: 0.22vw solid var(--gold); box-shadow: 0 0 1.1vw rgba(212,175,55,0.65); display: none; flex-shrink: 0; background: #111; }
 .player-name { font-size: 1.65vw; color: var(--gold); font-weight: 900; text-transform: uppercase; letter-spacing: 0.12vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .player-score { font-size: 2.9vw; font-weight: bold; color: #fff; text-shadow: 0 0 1vw var(--cyan); margin-top: 0.25vw; }
 .blocked-tag { display: none; font-size: 0.9vw; color: #fff; background: #ff0000; padding: 0.2vw 0.5vw; border-radius: 0.4vw; margin-top: 0.4vw; font-weight: 900; letter-spacing: 0.1vw; }
@@ -163,15 +163,15 @@ box-shadow: 0 0.5vw 1.2vw rgba(0, 0, 0, 0.85), 0 0 0.9vw rgba(0, 212, 255, 0.4);
 white-space: nowrap; transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s, background 0.35s;
 }
 .r3-flag-avatar {
-width: 2.45vw; height: 2.45vw; border-radius: 50%; object-fit: cover;
-border: 0.15vw solid #fff; flex-shrink: 0; background: #1e293b;
+width: 3.3vw; height: 3.3vw; border-radius: 50%; object-fit: cover;
+border: 0.18vw solid #fff; flex-shrink: 0; background: #1e293b;
 }
 .r3-flag-initials {
-width: 2.45vw; height: 2.45vw; border-radius: 50%;
-border: 0.15vw solid #fff; flex-shrink: 0;
+width: 3.3vw; height: 3.3vw; border-radius: 50%;
+border: 0.18vw solid #fff; flex-shrink: 0;
 background: linear-gradient(135deg, #0284c7, #1e293b);
 display: flex; align-items: center; justify-content: center;
-font-size: 1.15vw; font-weight: 900; color: #fff;
+font-size: 1.3vw; font-weight: 900; color: #fff;
 }
 .r3-flag-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.08; }
 .r3-flag-nick { font-size: 0.85vw; font-weight: 900; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.05vw; }
@@ -330,7 +330,7 @@ transform: rotateX(34deg); transform-origin: top center; transform-style: preser
 .mil-cash-bundles { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.38vw 0.45vw; max-width: 11.2vw; padding: 0.2vw; transform: translateZ(14px); }
 .cash-bundle-3d { width: 2.35vw; height: 1.3vw; background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 45%, #94a3b8 100%); border: 1px solid #475569; border-radius: 2px; position: relative; box-shadow: 0 1px 0 #94a3b8, 0 2px 0 #64748b, 0 3px 0 #94a3b8, 0 4px 0 #475569, 0 5px 0 #334155, 0 6px 0 #1e293b, 0 9px 10px rgba(0, 0, 0, 0.9); transform: rotateZ(var(--rot, 0deg)); transition: transform 0.25s; }
 .cash-bundle-3d::before { content: ""; position: absolute; left: 33%; right: 33%; top: -1px; bottom: -6px; background: linear-gradient(180deg, #ef4444 0%, #b91c1c 65%, #7f1d1d 100%); border-left: 1px solid rgba(255,215,0,0.6); border-right: 1px solid rgba(255,215,0,0.6); box-shadow: 0 1px 2px rgba(0,0,0,0.5); }
-.cash-bundle-3d::after { content: "100"; position: absolute; left: 3px; top: 2px; font-size: 0.48vw; font-weight: 900; color: #1e293b; opacity: 0.75; font-family: monospace; }
+.cash-bundle-3d::after { content: "10"; position: absolute; left: 4px; top: 2px; font-size: 0.52vw; font-weight: 900; color: #1e293b; opacity: 0.8; font-family: monospace; }
 .mil-bet-amount { margin-top: 0.35vw; font-size: 1.35vw; font-weight: 900; color: #ffd700; background: rgba(2, 6, 23, 0.9); padding: 0.15vw 0.65vw; border-radius: 0.4vw; border: 1px solid #ffd700; box-shadow: 0 4px 10px rgba(0,0,0,0.9), 0 0 10px rgba(255, 215, 0, 0.35); text-shadow: 0 2px 4px #000; transform: translateZ(20px); }
 
 .wheel-board { display: none; flex-wrap: wrap; justify-content: center; gap: 2vw; margin: 1.5vw 0; }
@@ -363,7 +363,7 @@ transform: rotateX(34deg); transform-origin: top center; transform-style: preser
 .summary-row { display: flex; justify-content: space-between; align-items: center; background: #111; border: 0.2vw solid var(--cyan); border-radius: 0.9vw; padding: 0.75vw 1.6vw; font-size: 1.75vw; font-weight: 900; }
 .summary-row.leader { border-color: var(--gold); background: rgba(212, 175, 55, 0.18); box-shadow: 0 0 1.5vw rgba(212, 175, 55, 0.4); }
 .summary-left-flex { display: flex; align-items: center; gap: 0.7vw; }
-.summary-av { width: 2.3vw; height: 2.3vw; border-radius: 50%; object-fit: cover; border: 0.14vw solid var(--gold); }
+.summary-av { width: 3.4vw; height: 3.4vw; border-radius: 50%; object-fit: cover; border: 0.18vw solid var(--gold); }
 .next-round-banner { margin-top: 0.8vw; font-size: 1.5vw; color: #2ed573; font-weight: 900; text-transform: uppercase; letter-spacing: 0.15vw; animation: pulse 1s infinite; }
 .ready-status-bar { margin-top: 0.6vw; font-size: 1.25vw; color: var(--cyan); font-weight: bold; }
 
@@ -372,7 +372,7 @@ transform: rotateX(34deg); transform-origin: top center; transform-style: preser
 .podium-bars { display: flex; align-items: flex-end; justify-content: center; gap: 1.8vw; height: 27vw; width: 100%; }
 .podium-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 10.5vw; }
 .podium-avatar { font-size: 2.8vw; margin-bottom: 0.4vw; filter: drop-shadow(0 0 0.8vw rgba(255,255,255,0.5)); position: relative; }
-.podium-av-img { width: 4.8vw; height: 4.8vw; border-radius: 50%; object-fit: cover; border: 0.25vw solid var(--gold); box-shadow: 0 0 1.5vw rgba(255,215,0,0.6); display: block; }
+.podium-av-img { width: 6vw; height: 6vw; border-radius: 50%; object-fit: cover; border: 0.25vw solid var(--gold); box-shadow: 0 0 1.5vw rgba(255,215,0,0.6); display: block; }
 .podium-medal-corner { position: absolute; right: -0.5vw; bottom: -0.3vw; font-size: 2vw; }
 .podium-pname { font-size: 1.7vw; font-weight: 900; color: #fff; text-transform: uppercase; margin-bottom: 0.3vw; }
 .podium-pts { font-size: 1.4vw; font-weight: bold; color: var(--cyan); margin-bottom: 0.8vw; }
@@ -1451,7 +1451,7 @@ let roundNames = {
 2: "RUNDA 2: 🔥 GORĄCA BOMBA PRAWDA / FAŁSZ (+10 / -5 PKT | CZAS LECI NON-STOP | WYBUCH -10 PKT)",
 3: "RUNDA 3: 🎯 KTO NAJBLIŻEJ? (20s PO LEKTORZE) | 15 / 12 / 10 / 8 PKT + BONUS +10 ZA IDEAŁ!",
 4: "RUNDA 4: 🔤 ODSŁANIANIE HASŁA (60s | 15 / 12 / 10 / 8 PKT | BEZ KAR!)",
-5: "RUNDA 5: 💰 POSTAW NA MILION (200 PKT | 45s PO LEKTORZE | NIEROZŁOŻONE PRZEPADAJĄ!)",
+5: "RUNDA 5: 💰 POSTAW NA STO PUNKTÓW (100 PKT | 45s PO LEKTORZE | NIEROZŁOŻONE PRZEPADAJĄ!)",
 6: "RUNDA 6: ⚡ RYZYKO - WYBIERANIE GRACZA (NA SIEBIE: ±20 PKT | NA KOGOŚ: ±10 PKT)",
 7: "RUNDA 7: 🎡 KOŁO KATEGORII + TAJNE OBSTAWIANIE W CIEMNO (20s | MIN. 5 PKT)"
 };
@@ -1580,23 +1580,22 @@ return;
 if (data.round === 5) {
 for(let id in pendingScores) { let el = document.getElementById(`pts-${id}`); if(el) el.innerText = pendingScores[id]; }
 const pName = getDisplayName(data.nominated || currentActivePlayers[0]);
-const curPoolPts = data.milCurrentPts ?? 200;
+const curPoolPts = data.milCurrentPts ?? 100;
 catEl.style.display = "block";
-catEl.innerText = `💰 POSTAW NA MILION: ${pName.toUpperCase()} | PYTANIE ${data.milQNum || 1}/5 | W GRZE: ${curPoolPts} PKT`;
-
+catEl.innerText = `💰 POSTAW NA STO PUNKTÓW: ${pName.toUpperCase()} | PYTANIE ${data.milQNum || 1}/5 | W GRZE: ${curPoolPts} PKT`;
 if (data.status === "r5_mil_wait_ready") {
 clearInterval(timerInterval); timerEl.style.display = 'none'; tickSound.pause(); tickSound.currentTime = 0; setBgMusicActive(true);
 qEl.innerText = `TERAZ PRZY ZAPADNIACH GRA: ${pName.toUpperCase()}!`;
 winnerEl.style.display = "block"; winnerEl.style.color = "var(--gold)";
 winnerEl.innerText = `📱 ${pName.toUpperCase()}, KLIKNIJ "STARTUJEMY" NA SWOIM TELEFONIE, ABY ROZPOCZĄĆ SERIĘ 5 PYTAŃ!`;
 let mWaitKey = "r5_mwait_" + data.speechTick;
-if (lastSpokenKey !== mWaitKey) { lastSpokenKey = mWaitKey; speakPolishText(`Teraz przy zapadniach w Postaw na milion gra ${pName}. Masz dwieście punktów na starcie i czterdzieści pięć sekund po każdym pytaniu. Kliknij gotowość na telefonie!`); }
+if (lastSpokenKey !== mWaitKey) { lastSpokenKey = mWaitKey; speakPolishText(`Teraz przy zapadniach w Postaw na sto punktów gra ${pName}. Masz sto punktów na starcie i czterdzieści pięć sekund po każdym pytaniu. Kliknij gotowość na telefonie!`); }
 return;
 }
 if (data.status === "r5_mil_player_summary") {
 clearInterval(timerInterval); timerEl.style.display = 'none'; tickSound.pause(); tickSound.currentTime = 0; setBgMusicActive(false);
 stage.classList.add(data.milSavedTotal > 0 ? "success-glow" : "error-glow");
-qEl.innerText = `KONIEC GRY POSTAW NA MILION DLA GRACZA: ${pName.toUpperCase()}!`;
+qEl.innerText = `KONIEC GRY POSTAW NA STO PUNKTÓW DLA GRACZA: ${pName.toUpperCase()}!`;
 winnerEl.style.display = "block"; winnerEl.style.color = data.milSavedTotal > 0 ? "#00ff00" : "#ff4757";
 winnerEl.innerText = `OCALAŁE PUNKTY DOPISANE DO KONTA: +${data.milSavedTotal || 0} PKT!`;
 let milSumKey = "r5_mil_sum_" + data.speechTick;
@@ -1623,7 +1622,7 @@ const isDropped = openTraps.includes(idx);
 const isResultWinner = (data.status === "r5_mil_q_result" && idx === data.correctIndex);
 const betVal = bets[idx] !== undefined ? parseInt(bets[idx], 10) : 0;
 const isBettingPhase = (data.status === "r5_mil_betting" || data.status === "r5_mil_speaking");
-let bundlesCount = isBettingPhase ? 3 : (betVal > 0 ? Math.min(12, Math.max(1, Math.ceil(betVal / 18))) : 0);
+let bundlesCount = isBettingPhase ? 3 : (betVal > 0 ? Math.min(10, Math.max(1, Math.ceil(betVal / 10))) : 0);
 let bundlesHtml = "";
 for (let b = 0; b < bundlesCount; b++) bundlesHtml += `<div class="cash-bundle-3d" style="--rot:${tiltAngles[(idx * 3 + b) % tiltAngles.length]}deg;"></div>`;
 const betLabel = isBettingPhase ? "🔒 ? PKT" : `${betVal} PKT`;
