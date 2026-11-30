@@ -295,224 +295,224 @@ ARCHITEKTURA|KOLOSEUM W RZYMIE
 INSTRUMENTY|FORTEPIAN I SKRZYPCE
 `;
 
-// --- RUNDA 5: POSTAW NA MILION (210 Standard + 70 Jaś = 280 unikalnych pytań dla 14 pul!) ---
+// --- RUNDA 5: POSTAW NA STO PUNKTÓW (210 Standard: Lila 5 kl. + Kaja i Darek 4 kl. | + 70 Jaś 2 kl.) ---
 window.QUIZ_QUESTIONS_RAW.millionStandardQ4Opts = `
 Który narząd ludzkiego ciała oczyszcza krew ze szkodliwych substancji i produkuje mocz?|Wątroba;Nerka;Śledziona;Żołądek|1
 Który gaz stanowi największą część ziemskiego powietrza?|Tlen;Dwutlenek węgla;Azot;Wodór|2
 W którym kraju znajduje się starożytne miasto Petra wykute w różowej skale?|W Egipcie;W Jordanii;W Maroku;W Tunezji|1
-Który z poniższych polskich królów widnieje na banknocie o nominale 100 złotych?|Mieszko I;Władysław Jagiełło;Kazimierz Wielki;Bolesław Chrobry|1
-Ile stopni wynosi suma kątów wewnętrznych trójkąta?|90 stopni;180 stopni;270 stopni;360 stopni|1
-Jak nazywa się słynny angielski detektyw mieszkający przy Baker Street 221B?|Herkules Poirot;Sherlock Holmes;Filip Marlowe;Ojciec Brown|1
-Ile wynosi pole prostokąta o bokach 7 cm i 9 cm?|32 cm²;56 cm²;63 cm²;72 cm²|2
-Nad jaką rzeką leży stolica Wielkiej Brytanii – Londyn?|Nad Sekwaną;Nad Tamizą;Nad Renem;Nad Dunajem|1
-Jak nazywa się stolica Portugalii?|Porto;Lizbona;Faro;Madryt|1
+Który polski król widnieje na banknocie o nominale 100 złotych?|Mieszko I;Władysław Jagiełło;Kazimierz Wielki;Bolesław Chrobry|1
+Ile wynosi wynik mnożenia 8 razy 7?|48;54;56;64|2
+Nad jaką rzeką leży stolica Wielkiej Brytanii – Londyn?|Nad Sekwaną;Nad Tamizą;Nad Wisłą;Nad Dunajem|1
+Ile wynosi pole prostokąta o bokach długości 7 cm i 9 cm?|32 cm²;56 cm²;63 cm²;72 cm²|2
+Jak nazywa się stolica Hiszpanii?|Barcelona;Madryt;Sewilla;Walencja|1
+Jak nazywa się dzielny kot w wysokich butach, przyjaciel Shreka?|Garfield;Kot w Butach;Tom;Klakier|1
 W którym roku odbył się w Gnieźnie słynny zjazd cesarza Ottona III i Bolesława Chrobrego?|966;1000;1025;1138|1
 Który z poniższych pierwiastków jest w temperaturze pokojowej ciekłym metalem?|Cynk;Ołów;Rtęć;Miedź|2
 W jakim państwie leży słynny wulkan Fudżi?|W Chinach;W Japonii;W Korei Południowej;W Indonezji|1
-Który amerykański wynalazca zbudował i upowszechnił fonograf do nagrywania dźwięku?|Nikola Tesla;Thomas Edison;Alexander Bell;Samuel Morse|1
-Który organ człowieka pompuje krew przez dwa obiegi – mały i duży?|Płuca;Serce;Wątroba;Mózg|1
-Który z poniższych ptaków słynie z najdłuższych sezonowych wędrówek między biegunami Ziemi?|Bocian biały;Rybitwa popielata;Jaskółka;Łabędź niemy|1
-Jak nazywa się najwyższy szczyt Karkonoszy?|Rysy;Śnieżka;Babia Góra;Trzy Korony|1
-Ile krawędzi posiada każdy graniastosłup czworokątny, np. sześcian?|6;8;10;12|3
-Jak nazywa się jednostka pomiaru napięcia elektrycznego w układzie SI?|Amper;Wolt;Om;Wat|1
+Który narząd w ciele człowieka nieustannie pompuje krew?|Płuca;Serce;Wątroba;Żołądek|1
+W jakim słynnym włoskim mieście zamiast zwykłych ulic w centrum płyną kanały z gondolami?|W Mediolanie;W Wenecji;W Neapolu;W Rzymie|1
+Ile centymetrów mieści się w trzech metrach?|30 cm;300 cm;3000 cm;30000 cm|1
+Jak nazywa się najwyższy szczyt Karkonoszy w Polsce?|Rysy;Śnieżka;Giewont;Tarnica|1
+Ile krawędzi posiada każdy sześcian, na przykład kostka do gry?|6;8;10;12|3
+Które zwierzę leśne ma białe pasy na pyszczku i kopie głębokie nory?|Lis;Borsuk;Zając;Jeleń|1
 Jak nazywa się pasmo górskie w Polsce z najwyższym szczytem Tarnicą?|Tatry;Bieszczady;Pieniny;Sudety|1
 W jakim kraju znajduje się starożytna wyrocznia w Delfach oraz świątynia Partenon?|We Włoszech;W Grecji;W Turcji;W Egipcie|1
 W którym roku Polska przystąpiła do paktu obronnego NATO?|1995;1999;2004;2007|1
-Który z poniższych metali ma symbol chemiczny Cu?|Węgiel;Miedź;Wapń;Chrom|1
-Ile wynosi suma wszystkich kątów wewnętrznych w dowolnym pięciokącie?|360 stopni;540 stopni;720 stopni;450 stopni|1
-Ile metrów mieści się w dwóch i pół kilometra?|250;2050;2500;25000|2
-Ile wynosi wynik działania 18 razy 5?|80;85;90;95|2
-Kto namalował słynny cykl obrazów 'Słoneczniki'?|Claude Monet;Vincent van Gogh;Pablo Picasso;Rembrandt|1
-Jak nazywa się słynna rzeka przepływająca przez Rzym?|Pad;Tyber;Arno;Dunaj|1
+W jakim włoskim mieście stoi słynny starożytny amfiteatr Koloseum?|W Mediolanie;W Rzymie;W Neapolu;W Turynie|1
+Ile metrów mieści się w dwóch i pół kilometra?|250 m;2050 m;2500 m;25000 m|2
+Jak po angielsku nazywa się pomieszczenie 'Kuchnia'?|Bedroom;Bathroom;Kitchen;Living room|2
+Ile wynosi wynik mnożenia 15 razy 4?|45;50;60;75|2
+Z jakiego polskiego miasta pochodzą słynne tradycyjne pierniki?|Z Krakowa;Z Torunia;Z Gdańska;Z Lublina|1
+Kto namalował słynny obraz 'Słoneczniki'?|Claude Monet;Vincent van Gogh;Pablo Picasso;Jan Matejko|1
 W jakim mieście w Polsce znajduje się słynny gotycki Ratusz oraz Pomnik Neptuna?|W Szczecinie;W Gdańsku;W Toruniu;W Poznaniu|1
 Który pierwiastek chemiczny oznaczany jest symbolem Na?|Azot;Sód;Neon;Nikiel|1
 Ile wynosi wartość potęgi 3 do potęgi trzeciej?|9;18;27;81|2
-Które zwierzę jest symbolem Białowieskiego Parku Narodowego?|Łoś;Żubr;Niedźwiedź;Ryś|1
-Na terytorium którego państwa leży pustynia Atakama?|Brazylii;Chile;Meksyku;Egiptu|1
-W jakim państwie leży słynny kanał łączący Ocean Atlantycki z Oceanem Spokojnym?|W Egipcie;W Panamie;W Meksyku;W Kolumbii|1
-Które miasto jest stolicą Australii?|Sydney;Melbourne;Canberra;Brisbane|2
-W którym roku zakończyła się II wojna światowa?|1939;1944;1945;1948|2
-Który z poniższych kontynentów leży w całości na półkuli południowej?|Afryka;Australia;Azja;Ameryka Południowa|1
+Które potężne zwierzę z rogami jest symbolem Białowieskiego Parku Narodowego?|Łoś;Żubr;Niedźwiedź;Wilk|1
+W jakim europejskim kraju znajduje się słynna Wieża Eiffla?|We Włoszech;We Francji;W Niemczech;W Hiszpanii|1
+Jak ma na imię bałwan z 'Krainy Lodu', który marzy o lecie?|Sven;Olaf;Kristoff;Hans|1
+W którym roku zakończyła się II wojna światowa?|1939;1941;1945;1950|2
+Które państwo słynie z kangurów, misiów koala oraz Wielkiej Rafy Koralowej?|Nowa Zelandia;Australia;Kanada;Brazylia|1
+Ile minut trwają łącznie trzy pełne godziny?|120 minut;150 minut;180 minut;240 minut|2
 Jak nazywa się słynny polski kompozytor muzyki filmowej oraz autor 'Poloneza' z filmu 'Pan Tadeusz'?|Fryderyk Chopin;Wojciech Kilar;Krzysztof Penderecki;Henryk Górecki|1
 Ile wynosi pierwiastek kwadratowy z liczby 196?|12;14;16;18|1
 Która z tych pustyń znajduje się na kontynencie azjatyckim?|Sahara;Gobi;Kalahari;Atakama|1
-W którym roku człowiek po raz pierwszy stanął na Księżycu?|1961;1965;1969;1974|2
-W jakim sporcie olimpijskim rozgrywa się turnieje Wielkiego Szlema w Melbourne, Paryżu, Londynie i Nowym Jorku?|W golfie;W tenisie ziemnym;W lekkoatletyce;W badmintonie|1
-Ile wynosi pierwiastek kwadratowy z liczby 169?|11;12;13;14|2
-W której dyscyplinie sportowej zawodnicy wykonują układ na drążku, kółkach i koniu z łękami?|W szermierce;W gimnastyce sportowej;W wioślarstwie;W podnoszeniu ciężarów|1
-Jak nazywa się cieśnina oddzielająca Wielką Brytanię od Francji?|Cieśnina Gibraltarska;Kanał La Manche;Cieśnina Bosfor;Cieśnina Beringa|1
-Jak nazywa się największy księżyc planety Saturn?|Europa;Tytan;Ganimedes;Fobos|1
+W którym roku człowiek po raz pierwszy stanął na Księżycu?|1959;1969;1979;1989|1
+W jakim sporcie wielkoszlemowe turnieje wygrywa polska tenisistka Iga Świątek?|W badmintona;W tenisie ziemnym;W tenisie stołowym;W golfie|1
+Ile wynosi obwód kwadratu o boku długości 12 cm?|24 cm;36 cm;48 cm;144 cm|2
+Jak nazywa się kanał morski oddzielający Wielką Brytanię od Francji?|Kanał Panamski;Kanał La Manche;Kanał Sueski;Kanał Augustowski|1
+Która planeta Układu Słonecznego słynie z wielkich pierścieni z lodu i skał?|Mars;Saturn;Merkury;Wenus|1
+Jak nazywa się niebieski jeż – szybki bohater gier wideo i filmów?|Mario;Sonic;Kirby;Pikachu|1
 Jak nazywa się najwyższy czynny wulkan w Europie, leżący na Sycylii?|Wezuwiusz;Etna;Stromboli;Hekla|1
 W jakim mieście w Polsce znajduje się słynny Park Śląski i Planetarium Śląskie?|W Gliwicach;W Chorzowie;W Sosnowcu;W Tychach|1
 Który hormon wytwarzany przez trzustkę obniża poziom cukru we krwi?|Adrenalina;Insulina;Melatonina;Tyroksyna|1
-Ile wynosi wynik mnożenia 16 razy 6?|86;96;106;116|1
-Z jakiego państwa wywodzi się taniec flamenco?|Z Włoch;Z Hiszpanii;Z Portugalii;Z Grecji|1
-Który ocean oddziela wschodnie wybrzeże Afryki od zachodniej Australii?|Ocean Atlantycki;Ocean Indyjski;Ocean Spokojny;Ocean Arktyczny|1
-Jak nazywa się białko zawarte w czerwonych krwinkach odpowiedzialne za wiązanie i transport tlenu?|Insulina;Hemoglobina;Kolagen;Keratyna|1
-W jakim mieście znajduje się bazylika Sagrada Família zaprojektowana przez Gaudiego?|W Madrycie;W Barcelonie;W Walencji;W Sewilli|1
-Ile sekund mieści się w jednej pełnej godzinie?|600;1800;3600;7200|2
+Jak nazywa się słynna hala widowiskowo-sportowa w kształcie latającego talerza w Katowicach?|Tauron Arena;Spodek;Ergo Arena;Atlas Arena|1
+Z jakiego państwa wywodzi się tradycyjny taniec flamenco oraz piłkarskie kluby z Madrytu i Barcelony?|Z Włoch;Z Hiszpanii;Z Portugalii;Z Grecji|1
+Ile wynosi wynik mnożenia 12 razy 6?|62;72;82;84|1
+Jak nazywa się stolica Czech, przez którą przepływa rzeka Wełtawa?|Wiedeń;Praga;Bratysława;Budapeszt|1
+W jakim hiszpańskim mieście stoi słynna, wciąż budowana świątynia Sagrada Família?|W Madrycie;W Barcelonie;W Walencji;W Sewilli|1
+Ile sekund mieści się w pięciu minutach?|180;240;300;360|2
 Jak nazywa się największe jezioro na świecie, nazywane też morzem?|Bajkał;Morze Kaspijskie;Jezioro Wiktorii;Jezioro Górne|1
 Który z poniższych gazów wykorzystuje się do napełniania żarówek i należy do gazów szlachetnych?|Tlen;Argon;Wodór;Metan|1
 Który ocean zajmuje największą powierzchnię na Ziemi?|Atlantycki;Indyjski;Spokojny;Arktyczny|2
+Które zwierzę z dżungli i sawanny potrafi zmieniać kolor skóry, aby wtopić się w otoczenie?|Jeleń;Kameleon;Bóbr;Jeż|1
 Z jakiego kraju pochodzi słynny pisarz baśni Hans Christian Andersen?|Ze Szwecji;Z Danii;Z Norwegii;Z Niemiec|1
-Ile wynosi pole kwadratu o obwodzie 20 cm?|16 cm²;20 cm²;25 cm²;100 cm²|2
-Który polski wynalazca skonstruował lampę naftową w XIX wieku?|Mikołaj Kopernik;Ignacy Łukasiewicz;Jan Szczepanik;Stefan Banach|1
-Jak nazywa się największy z czterech księżyców galileuszowych krążących wokół Jowisza?|Io;Ganimedes;Europa;Kallisto|1
-Ile wynosi wynik działania 7 + 8 razy 3?|45;31;27;36|1
-Który z poniższych dinozaurów miał charakterystyczne kostne płyty wzdłuż grzbietu?|Tyranozaur;Stegozaur;Welociraptor;Diplodok|1
+Ile wynosi pole kwadratu o boku długości 8 cm?|16 cm²;32 cm²;64 cm²;80 cm²|2
+Który z poniższych dinozaurów miał charakterystyczne kostne płyty na grzbiecie?|Tyranozaur;Stegozaur;Triceratops;Diplodok|1
+Ile wynosi wynik działania 7 dodać 8 razy 3 zgodnie z kolejnością działań?|45;31;27;36|1
+Jak nazywa się mały zielony mistrz Jedi z sagi 'Gwiezdne Wojny'?|Luke;Yoda;Chewbacca;Obi-Wan|1
 Jak nazywa się znany włoski kompozytor, twórca 'Czterech pór roku'?|Giuseppe Verdi;Antonio Vivaldi;Giacomo Puccini;Niccolò Paganini|1
 Ile stopni wynosi miara każdego kąta wewnętrznego w trójkącie równobocznym?|45 stopni;60 stopni;90 stopni;120 stopni|1
 Jak nazywa się cieśnina oddzielająca Europę od Afryki przy Hiszpanii?|Bosfor;Gibraltarska;Magellana;Beringa|1
-Która z tych rzek jest najdłuższą rzeką Ameryki Północnej (wraz z Missouri)?|Rio Grande;Missisipi;Kolorado;Jukon|1
-Która struktura w uchu wewnętrznym odpowiada głównie za zmysł równowagi?|Ślimak;Błędnik;Błona bębenkowa;Strzemiączko|1
-Który instrument muzyczny jest największym instrumentem w rodzinie blaszanych dętych?|Trąbka;Tuba;Puzon;Waltornia|1
+Ile stopni ma kąt prosty?|45 stopni;60 stopni;90 stopni;180 stopni|2
+Jak po angielsku nazywa się zwierzę 'Niedźwiedź'?|Wolf;Bear;Deer;Fox|1
+Która duża rzeka przepływa przez Stany Zjednoczone i wpada do Zatoki Meksykańskiej?|Amazonka;Missisipi;Nil;Dunaj|1
 Jak nazywa się stolica Norwegii?|Sztokholm;Oslo;Helsinki;Kopenhaga|1
-Ile boków ma dziesięciokąt?|Osiem;Dziewięć;Dziesięć;Dwanaście|2
-Ile wynosi 30 procent z liczby 200?|30;60;90;120|1
+Ile boków ma figura geometryczna zwana ośmiokątem?|Sześć;Siedem;Osiem;Dziesięć|2
+Który instrument muzyczny należy do największych instrumentów dętych blaszanych?|Flet;Tuba;Skrzypce;Trójkąt|1
 Jak nazywa się część komórki roślinnej zawierająca chlorofil, w której zachodzi fotosynteza?|Mitochondrium;Chloroplast;Rybosom;Wodniczka|1
 W którym roku Polska przyjęła chrzest za panowania księcia Mieszka I?|966;1000;1025;1138|0
 Które polskie miasto słynie z festiwalu polskiej piosenki w amfiteatrze?|Sopot;Opole;Kielce;Rzeszów|1
-Ile wynosi wynik dzielenia 144 przez 12?|10;11;12;14|2
-Ile wynosi pole trójkąta o podstawie 10 cm i wysokości 6 cm?|20 cm²;30 cm²;40 cm²;60 cm²|1
-Które z poniższych zwierząt jest największym drapieżnym kotem Ameryki Południowej?|Lampart;Jaguar;Gepard;Tygrys|1
-Jak nazywa się waluta obowiązująca w Japonii?|Juan;Jen;Won;Bat|1
-Ile stopni ma kąt półpełny?|90 stopni;120 stopni;180 stopni;360 stopni|2
-Który z poniższych ssaków składa jaja?|Kangur;Dziobak;Koala;Wydra|1
+Jak nazywa się stolica Austrii położona nad rzeką Dunaj?|Zurych;Wiedeń;Salzburg;Graz|1
+W którym polskim mieście na wieży ratusza w południe trykają się dwa koziołki?|W Gdańsku;W Poznaniu;W Krakowie;We Wrocławiu|1
+Ile wynosi wynik dzielenia 100 przez 4?|20;25;30;40|1
+Jak nazywa się największy dziki kot żyjący w dżunglach Ameryki Południowej?|Lampart;Jaguar;Gepard;Tygrys|1
+Ile stopni wynosi miara kąta półpełnego?|90 stopni;120 stopni;180 stopni;360 stopni|2
+Który z poniższych ssaków z Australii składa jaja i ma dziób jak kaczka?|Kangur;Dziobak;Koala;Wombat|1
 Który z tych instrumentów muzycznych ma klawisze i struny uderzane młoteczkami?|Akordeon;Fortepian;Organy piszczałkowe;Harfa|1
 Kto skomponował 'Odę do radości'?|Wolfgang Amadeusz Mozart;Fryderyk Chopin;Ludwig van Beethoven;Jan Sebastian Bach|2
 W którym roku Polska przystąpiła do Unii Europejskiej?|1999;2001;2004;2007|2
-Jak nazywa się najwyższy szczyt Tatr po stronie słowackiej i w całych Karpatach?|Rysy;Gerlach;Łomnica;Krywań|1
-Kto jest autorem powieści 'Stary człowiek i morze'?|Ernest Hemingway;George Orwell;Mark Twain;Jack London|0
-Który pierwiastek chemiczny oznaczany jest symbolem C?|Chlor;Węgiel;Miedź;Wapń|1
-Który król Polski pokonał wojska tureckie pod Wiedniem w 1683 roku?|Stefan Batory;Jan III Sobieski;Kazimierz Wielki;Zygmunt Stary|1
-Jak nazywał się pierwszy sztuczny satelita Ziemi wystrzelony w 1957 roku?|Apollo 1;Sputnik 1;Voyager 1;Wostok 1|1
-Jaki metal ma symbol chemiczny Ag?|Złoto;Srebro;Rtęć;Platyna|1
+Który instrument smyczkowy trzyma się podczas gry pod brodą i gra na nim smyczkiem?|Kontrabas;Skrzypce;Gitara;Flet|1
+Z jakiego owocu wyciska się tradycyjny cydr i najpopularniejszy polski sok?|Z wiśni;Z jabłek;Ze śliwek;Z gruszek|1
+Jak nazywa się sympatyczny niebieski stworek z kosmosu z filmu 'Lilo i ...'?|Olaf;Stich;Baymax;Wall-E|1
+Który król Polski pokonał wojska tureckie w wielkiej bitwie pod Wiedniem w 1683 roku?|Stefan Batory;Jan III Sobieski;Kazimierz Wielki;Zygmunt Stary|1
+Ile wynosi wynik mnożenia 9 razy 8?|63;72;81;88|1
+Który pierwiastek chemiczny tworzy niezwykle twardy diament i grafit w ołówku?|Żelazo;Węgiel;Złoto;Miedź|1
 Ile ścian bocznych ma graniastosłup sześciokątny?|Cztery;Pięć;Sześć;Osiem|2
 Ile wynosi 25 procent z liczby 320?|60;70;80;90|2
 Jak nazywa się największa pustynia gorąca na kontynencie australijskim?|Sahara;Wielka Pustynia Wiktorii;Gobi;Atakama|1
-W jakim sporcie zimowym zawodnicy suną granitowe kamienie po lodzie?|W hokeju;W curlingu;W saneczkarstwie;W biathlonie|1
-Jak nazywa się stolica Kanady?|Toronto;Montreal;Ottawa;Vancouver|2
-W jakim mieście mieści się muzeum Luwr?|W Rzymie;W Londynie;W Paryżu;W Madrycie|2
-Ile wynosi 40 procent z liczby 250?|80;90;100;120|2
-Jak nazywa się stolica Finlandii położona nad Zatoką Fińską?|Tallinn;Helsinki;Sztokholm;Oslo|1
-Która planeta znajduje się najbliżej Słońca?|Wenus;Merkury;Mars;Ziemia|1
+W jakim sporcie zimowym zawodnicy suną po lodzie ciężkie granitowe kamienie ze szczotkami?|W hokeju;W curlingu;W saneczkarstwie;W biathlonie|1
+Ile wynosi połowa z liczby 340?|150;160;170;180|2
+Które drzewo liściaste słynie z charakterystycznej białej kory?|Dąb;Brzoza;Klon;Buk|1
+W jakim europejskim mieście znajduje się słynne muzeum Luwr z obrazem 'Mona Lisa'?|W Rzymie;W Londynie;W Paryżu;W Madrycie|2
+Ile dni liczy miesiąc wrzesień?|28;29;30;31|2
+Jak nazywa się stolica Finlandii – kraju, w którym leży wioska Świętego Mikołaja?|Tallinn;Helsinki;Sztokholm;Oslo|1
 W jakim mieście leży słynny most Golden Gate w kolorze pomarańczowo-czerwonym?|W Nowym Jorku;W San Francisco;W Chicago;W Miami|1
 Który wybitny angielski fizyk opisał prawo powszechnego ciążenia i trzy zasady dynamiki?|Albert Einstein;Izaak Newton;Michael Faraday;James Watt|1
 Kto jest autorem klasycznej książki dla młodzieży 'W pustyni i w puszczy'?|Bolesław Prus;Henryk Sienkiewicz;Adam Mickiewicz;Stefan Żeromski|1
-Jaki pierwiastek chemiczny oznaczany jest symbolem Au?|Srebro;Złoto;Miedź;Aluminium|1
-Kto napisał epopeję narodową 'Pan Tadeusz'?|Juliusz Słowacki;Adam Mickiewicz;Cyprian Kamil Norwid;Aleksander Fredro|1
-Jak nazywa się polski noblista, autor powieści 'Quo vadis'?|Władysław Reymont;Henryk Sienkiewicz;Bolesław Prus;Czesław Miłosz|1
-Jak nazywa się przyrząd do pomiaru ciśnienia atmosferycznego?|Termometr;Barometr;Higrometr;Anemometr|1
-Kto napisał dramat 'Balladyna'?|Adam Mickiewicz;Juliusz Słowacki;Bolesław Prus;Henryk Sienkiewicz|1
-W jakim kraju leży słynny posąg Chrystusa Odkupiciela w Rio de Janeiro?|W Argentynie;W Brazylii;W Meksyku;W Portugalii|1
+W jakim kraju stoi słynny starożytny monument ze stojących głazów zwany Stonehenge?|We Francji;W Wielkiej Brytanii;W Grecji;W Niemczech|1
+Który polski astronom udowodnił, że Ziemia krąży wokół Słońca?|Jan Heweliusz;Mikołaj Kopernik;Ignacy Łukasiewicz;Stefan Banach|1
+Kto jest autorem zabawnej książki o niezwykłej szkole 'Akademia Pana Kleksa'?|Julian Tuwim;Jan Brzechwa;Adam Mickiewicz;Henryk Sienkiewicz|1
+Kto napisał polską epopeję narodową 'Pan Tadeusz'?|Juliusz Słowacki;Adam Mickiewicz;Jan Kochanowski;Julian Tuwim|1
+Jak nazywa się przyrząd służący do pomiaru ciśnienia powietrza na stacjach pogodowych?|Termometr;Barometr;Kompas;Stoper|1
+Ile wynosi wynik odejmowania 500 minus 175?|315;325;335;375|1
 Który polski król założył w 1364 roku pierwszą uczelnię wyższą na ziemiach polskich?|Władysław Łokietek;Kazimierz Wielki;Władysław Jagiełło;Stefan Batory|1
 Który żeglarz jako pierwszy opłynął Przylądek Dobrej Nadziei i dotarł drogą morską do Indii?|Krzysztof Kolumb;Vasco da Gama;Marco Polo;James Cook|1
 Jak nazywa się proces, w którym rośliny wytwarzają pokarm przy udziale światła?|Oddychanie;Fotosynteza;Fermentacja;Parowanie|1
-Jak nazywa się najmniejsze państwo świata?|Monako;San Marino;Watykan;Liechtenstein|2
-Ile strun ma klasyczna gitara akustyczna?|Cztery;Pięć;Sześć;Osiem|2
-Jak nazywa się stolica Hiszpanii?|Barcelona;Madryt;Sewilla;Walencja|1
-Który z poniższych ptaków jest nielotem żyjącym naturalnie w Australii?|Kondor;Emu;Pelikan;Bocian|1
-Które miasto we Włoszech słynie ze starożytnych ruin zniszczonych przez wybuch Wezuwiusza?|Florencja;Pompeje;Wenecja;Bolonia|1
-Które państwo słynie z tarasów ryżowych, wulkanu Fudżi oraz szybkich pociągów Shinkansen?|Chiny;Japonia;Korea Południowa;Wietnam|1
+W jakim kraju na szczycie góry w Rio de Janeiro stoi wielki posąg Chrystusa Odkupiciela?|W Argentynie;W Brazylii;W Meksyku;W Portugalii|1
+Jak nazywa się pierwszy koronowany król Polski z 1025 roku?|Mieszko I;Bolesław Chrobry;Władysław Jagiełło;Zygmunt Stary|1
+Jak nazywa się najmniejsze niepodległe państwo świata otoczone przez Rzym?|Monako;San Marino;Watykan;Malta|2
+Ile strun ma tradycyjna gitara klasyczna?|Cztery;Pięć;Sześć;Osiem|2
+Jak nazywa się zjawisko zapadania niektórych zwierząt, takich jak jeż czy świstak, w głęboki sen zimowy?|Migracja;Hibernacja;Parowanie;Zamarzanie|1
+Jak nazywa się duży ptak nielotny z Australii, podobny do strusia?|Kondor;Emu;Pelikan;Albatros|1
 Która rzeka w Polsce przepływa przez Poznań i wpada do Odry?|Noteć;Warta;Pilica;San|1
 Który z poniższych metali jest głównym składnikiem lekkiego stopu używanego w budowie samolotów?|Ołów;Glin;Żelazo;Cyna|1
 W którym roku odbyła się bitwa pod Grunwaldem?|1385;1410;1492;1525|1
-Jak nazywa się największy gryzoń żyjący obecnie na świecie?|Bóbr europejski;Kapibara wielka;Jeżozwierz;Nutria|1
-Które państwo Europy graniczy jednocześnie z Hiszpanią i Francją wysoko w Pirenejach?|Monako;Andora;Liechtenstein;San Marino|1
-Która planeta Układu Słonecznego słynie z Wielkiej Czerwonej Plamy?|Mars;Jowisz;Saturn;Wenus|1
-W którym polskim mieście na Rynku Głównym stoją Sukiennice?|W Warszawie;W Krakowie;W Poznaniu;W Gdańsku|1
+W którym roku Polska odzyskała niepodległość po 123 latach zaborów?|1914;1918;1920;1945|1
+Które polskie miasto słynie z setek małych figurek krasnali na ulicach i chodnikach?|Kraków;Wrocław;Gdańsk;Szczecin|1
+Jak nazywa się największy gryzoń świata z Ameryki Południowej, znany ze spokojnego usposobienia?|Bóbr;Kapibara;Jeżozwierz;Chomik|1
+W którym polskim mieście na Rynku Głównym stoją zabytkowe Sukiennice?|W Warszawie;W Krakowie;W Poznaniu;W Gdańsku|1
+Która wielka planeta gazowa słynie z burzy zwanej Wielką Czerwoną Plamą?|Mars;Jowisz;Saturn;Wenus|1
 Jak nazywa się stolica Szwecji położona na czternastu wyspach?|Oslo;Sztokholm;Helsinki;Kopenhaga|1
-Które państwo w Ameryce Południowej słynie z ruin Machu Picchu?|Argentyna;Peru;Boliwia;Kolumbia|1
 `;
 
 window.QUIZ_QUESTIONS_RAW.millionStandardQ3Opts = `
 Które z tych zwierząt należy do płazów?|Jaszczurka;Salamandra plamista;Zaskroniec|1
-Który polski kompozytor urodził się w Żelazowej Woli?|Fryderyk Chopin;Stanisław Moniuszko;Ignacy Jan Paderewski|0
-Ile wynosi obwód prostokąta o bokach długości 9 cm i 14 cm?|23 cm;46 cm;126 cm|1
+Który słynny polski kompozytor i pianista urodził się w Żelazowej Woli?|Fryderyk Chopin;Stanisław Moniuszko;Jan Sebastian Bach|0
+Ile wynosi obwód prostokąta o bokach długości 5 cm i 8 cm?|13 cm;26 cm;40 cm|1
 W którym mieście odbyły się Letnie Igrzyska Olimpijskie w 2024 roku?|W Tokio;W Paryżu;W Londynie|1
-W jakim kraju wynaleziono papier i kompas?|W Egipcie;W Chinach;W Grecji|1
-Która rzeka przepływa przez stolicę Węgier – Budapeszt?|Łaba;Dunaj;Ren|1
+W jakim kraju dawno temu wynaleziono papier, druk i kompas?|W Egipcie;W Chinach;W Grecji|1
+Która długa europejska rzeka przepływa przez Wiedeń i Budapeszt?|Wisła;Dunaj;Tamiza|1
 Na jakim kontynencie rozciąga się pustynia Sahara?|W Azji;W Afryce;W Australii|1
-Ile wynosi wartość potęgi 4 do potęgi trzeciej?|16;64;48|1
-Który król przeniósł siedzibę dworu królewskiego z Krakowa do Warszawy?|Kazimierz Wielki;Zygmunt III Waza;Stefan Batory|1
+Ile wynosi wynik mnożenia 11 razy 6?|56;66;76|1
+Który król przeniósł swoją siedzibę z Krakowa do Warszawy?|Kazimierz Wielki;Zygmunt III Waza;Mieszko I|1
 Ile milimetrów mieści się w 8 centymetrach?|8;80;800|1
-Która kość w ludzkim szkielecie jest najdłuższa?|Kość ramienna;Kość udowa;Kość piszczelowa|1
-Który polski żużlowiec zdobył kilkakrotnie tytuł Indywidualnego Mistrza Świata na żużlu?|Tomasz Gollob;Bartosz Zmarzlik;Piotr Protasiewicz|1
+Która kość w ludzkim ciele jest najdłuższa i najmocniejsza?|Kość ramienna;Kość udowa;Żebro|1
+Który polski żużlowiec zdobył wiele tytułów Mistrza Świata na żużlu?|Adam Małysz;Bartosz Zmarzlik;Robert Lewandowski|1
 Jak nazywa się największa wyspa na świecie?|Madagaskar;Grenlandia;Islandia|1
-Która z tych wysp leży na Morzu Śródziemnym?|Islandia;Cypr;Madagaskar|1
-Które z tych państw leży na Półwyspie Iberyjskim?|Włochy;Portugalia;Grecja|1
+Która z tych słonecznych wysp leży na Morzu Śródziemnym?|Islandia;Cypr;Grenlandia|1
+Które z tych państw leży obok Hiszpanii na Półwyspie Iberyjskim?|Włochy;Portugalia;Grecja|1
 Która z poniższych planet nie posiada żadnego naturalnego księżyca?|Mars;Wenus;Neptun|1
-Który z poniższych gazów jest głównym składnikiem gazu ziemnego?|Metan;Hel;Argon|0
-W jakim państwie narodziła się sztuka walki judo?|W Chinach;W Japonii;W Korei|1
+Jak nazywa się czerwona planeta Układu Słonecznego, na której jeżdżą łaziki NASA?|Wenus;Mars;Saturn|1
+W jakim państwie narodziły się sztuki walki judo i karate?|W Chinach;W Japonii;W Indiach|1
 W którym wieku powstał słynny ceglany zamek krzyżacki w Malborku?|W X wieku;W XIII wieku;W XVIII wieku|1
-Która z tych liczb jest liczbą pierwszą?|21;23;27|1
-Jak nazywa się stolica Danii?|Oslo;Kopenhaga;Sztokholm|1
+Która z tych liczb jest parzysta i dzieli się przez 5?|25;30;35|1
+Jak nazywa się stolica Danii – kraju klocków LEGO?|Oslo;Kopenhaga;Sztokholm|1
 W jakim mieście leży słynny budynek opery w kształcie białych żagli?|W Sydney;W Nowym Jorku;W Tokio|0
-Jak nazywa się najwyższy szczyt w pasmie Bieszczadów po stronie polskiej?|Śnieżka;Tarnica;Babia Góra|1
-Który pierwiastek ma symbol chemiczny O?|Złoto;Tlen;Ołów|1
+Jak nazywa się najwyższy szczyt Bieszczadów po stronie polskiej?|Śnieżka;Tarnica;Giewont|1
+Jak nazywa się stolica Niemiec?|Monachium;Berlin;Hamburg|1
 Która z tych planet ma najwięcej znanych księżyców?|Mars;Ziemia;Saturn|2
-Która z tych rzek przepływa przez Paryż?|Tamiza;Sekwana;Ren|1
-Kto napisał słynną powieść 'Robinson Crusoe'?|Daniel Defoe;Juliusz Verne;Mark Twain|0
+Która rzeka przepływa przez stolicę Francji – Paryż?|Tamiza;Sekwana;Ren|1
+Kto jest autorem słynnej książki o rozbitku 'Robinson Crusoe'?|Daniel Defoe;Jan Brzechwa;Julian Tuwim|0
 Który gaz jest lżejszy od powietrza i unosi balony ku górze?|Dwutlenek węgla;Hel;Tlen|1
-Z ilu tercji składa się mecz hokeja na lodzie?|Z dwóch;Z trzech;Z czterech|1
-Które z tych polskich jezior jest najgłębsze?|Śniardwy;Hańcza;Morskie Oko|1
+Z ilu części zwanych tercjami składa się mecz hokeja na lodzie?|Z dwóch;Z trzech;Z czterech|1
+Które z tych jezior leży w polskich Tatrach wysoko w górach?|Śniardwy;Morskie Oko;Mamry|1
 Który z poniższych organów człowieka produkuje żółć?|Trzustka;Wątroba;Nerka|1
-W którym polskim mieście znajduje się Zamek Królewski na Wawelu?|W Warszawie;W Krakowie;W Malborku|1
-Jaką literą w systemie rzymskim zapisuje się liczbę 500?|C;D;M|1
+W którym polskim mieście znajduje się Zamek Królewski na Wawelu?|W Warszawie;W Krakowie;W Gdańsku|1
+Jaką literą w systemie rzymskim zapisuje się liczbę 100?|L;C;M|1
 Ile wynosi 20 procent z liczby 150?|20;30;40|1
-Na którym kontynencie znajduje się najwięcej państw?|W Azji;W Afryce;W Ameryce Południowej|1
-Które drzewo iglaste w Polsce zrzuca swoje igły na zimę?|Świerk;Modrzew;Sosna|1
+Na którym kontynencie żyją dzikie lwy, żyrafy i słonie afrykańskie?|W Azji;W Afryce;W Australii|1
+Które drzewo iglaste w Polsce jako jedyne gubi swoje igły na zimę?|Świerk;Modrzew;Sosna|1
 W jakim mieście znajduje się słynny plac Świętego Marka z bazyliką?|W Rzymie;W Wenecji;W Mediolanie|1
 Ile wynosi wynik mnożenia 14 razy 4?|48;56;64|1
-Który pierwiastek chemiczny ma symbol K?|Wapń;Potas;Krzem|1
+W jakim kraju leży słynna Krzywa Wieża w Pizie?|W Hiszpanii;We Włoszech;We Francji|1
 Jak nazywa się jednostka natężenia prądu elektrycznego?|Wolt;Amper;Wat|1
-W którym państwie leży najdłuższa jaskinia świata – Jaskinia Mamucia?|W Brazylii;W Stanach Zjednoczonych;W Chinach|1
-Ile kręgów szyjnych ma żyrafa?|Siedem;Dwanaście;Dwadzieścia|0
+Ile nóg ma każdy dorosły owad, na przykład biedronka albo mrówka?|Cztery;Sześć;Osiem|1
+Ile minut ma dokładnie jeden kwadrans?|10 minut;15 minut;20 minut|1
 `;
 
 window.QUIZ_QUESTIONS_RAW.millionStandardQ2Opts = `
 Który z tych instrumentów jest instrumentem dętym?|Trąbka;Wiolonczela|0
-Który pierwiastek stanowi większy procent ziemskiej atmosfery?|Azot;Tlen|0
-Który ze słynnych wynalazków powstał wcześniej?|Druk Gutenberga;Telefon Bella|0
+Czy delfin jest ssakiem czy rybą?|Ssakiem;Rybą|0
+Który z tych wynalazków powstał dużo wcześniej?|Koło;Samolot|0
 Która z tych liczb jest większa?|Trzy czwarte;Dwie trzecie|0
 Za pomocą czego oddychają wieloryby?|Płuc;Skrzeli|0
-Który metal ma wyższą temperaturę topnienia?|Żelazo;Ołów|0
+Który z tych sportów rozgrywa się na lodzie?|Hokej;Koszykówka|0
 Które z tych jezior w Polsce ma większą powierzchnię?|Śniardwy;Morskie Oko|0
-Która figura ma większe pole: kwadrat o boku 5 cm czy prostokąt o bokach 4 cm i 6 cm?|Kwadrat o boku 5 cm;Prostokąt 4 na 6 cm|0
+Która figura ma większe pole: kwadrat o boku 5 cm czy prostokąt 4 cm na 6 cm?|Kwadrat o boku 5 cm;Prostokąt 4 na 6 cm|0
 Które z tych państw ma większą powierzchnię?|Francja;Polska|0
 Który ze znanych odkrywców żył wcześniej?|Krzysztof Kolumb;Neil Armstrong|0
-Czy grzyby należą w biologii do królestwa roślin?|Tak;Nie|1
-Z jakiego pierwiastka składa się czysty diament?|Z węgla;Z krzemu|0
+Czy grzyby w przyrodzie zaliczane są do roślin?|Tak;Nie|1
+Czy pingwin potrafi latać w powietrzu?|Tak;Nie|1
 Czy rok 2024 był rokiem przestępnym?|Tak;Nie|0
-Które z poniższych państw ma większą liczbę ludności?|Niemcy;Szwecja|0
-Który z tych kontynentów jest większy?|Afryka;Europa|0
+Które państwo ma więcej mieszkańców?|Niemcy;Szwecja|0
+Który z tych kontynentów jest większy: Afryka czy Europa?|Afryka;Europa|0
 Które polskie miasto leży bardziej na północ?|Gdańsk;Kraków|0
-Która z tych rzek w Polsce jest dłuższa?|Odra;Wisła|1
-Które zwierzę ma wyższą maksymalną prędkość pływania?|Żaglica;Żółw zielony|0
+Która z tych dwóch polskich rzek jest dłuższa?|Odra;Wisła|1
+Które zwierzę porusza się szybciej w wodzie?|Delfin;Żółw morski|0
 Czy w układzie słonecznym Ziemia jest bliżej Słońca niż Mars?|Tak;Nie|0
-Które państwo leży w Ameryce Południowej?|Argentyna;Meksyk|0
-Która z tych europejskich rzek uchodzi do Morza Czarnego?|Dunaj;Ren|0
+Które z tych państw leży w Ameryce Południowej?|Brazylia;Meksyk|0
+Jakiego koloru jest kamień szlachetny zwany szmaragdem?|Zielonego;Czerwonego|0
 Czy słonie afrykańskie są cięższe od nosorożców?|Tak;Nie|0
-Który z tych ptaków potrafi latać?|Pingwin;Łabędź|1
-Który pierwiastek jest lżejszy od powietrza?|Hel;Dwutlenek węgla|0
+Który z tych ptaków potrafi latać?|Struś;Łabędź|1
+Czy w lutym jest mniej dni niż w lipcu?|Tak;Nie|0
 Która z tych planet krąży bliżej Słońca?|Wenus;Mars|0
-Która z tych rzek przepływa przez Egipt?|Nil;Eufrat|0
-Który kontynent posiada większą powierzchnię lądową?|Ameryka Północna;Australia|0
+Która z tych rzek przepływa przez Egipt?|Nil;Wisła|0
+Który kontynent ma większą powierzchnię: Ameryka Północna czy Australia?|Ameryka Północna;Australia|0
 Który szczyt górski jest wyższy?|Rysy;Śnieżka|0
 Która planeta jest większa?|Ziemia;Jowisz|1
-Które z tych słów po angielsku oznacza 'jesień'?|Autumn;Spring|0
+Które słowo po angielsku oznacza 'jesień'?|Autumn;Spring|0
 Która z tych figur ma więcej wierzchołków?|Sześciokąt;Pięciokąt|0
 Po której stronie jezdni jeździ się w Wielkiej Brytanii i na Cyprze?|Po lewej;Po prawej|0
-Które polskie miasto leży nad Odrą?|Wrocław;Toruń|0
+Które z tych polskich miast leży nad rzeką Odrą?|Wrocław;Toruń|0
 Które z tych zwierząt składa jaja?|Delfin;Żółw morski|1
-Które miasto leży dalej na zachód?|Poznań;Lublin|0
-W którym wieku wybuchła II wojna światowa?|W XIX wieku;W XX wieku|1
+Które z tych polskich miast leży dalej na zachód?|Poznań;Lublin|0
+Czy żaba jest płazem czy gadem?|Płazem;Gadem|0
 Który ocean leży między Europą a Ameryką Północną?|Ocean Spokojny;Ocean Atlantycki|1
-Który z tych kotów osiąga większą prędkość w sprincie?|Lew;Gepard|1
-Do której gromady zwierząt należy nietoperz?|Ptaków;Ssaków|1
+Który z tych wielkich kotów biega szybciej?|Lew;Gepard|1
+Które morze obmywa północne wybrzeże Polski?|Morze Bałtyckie;Morze Północne|0
 Które z tych mórz jest bardziej słone?|Morze Bałtyckie;Morze Śródziemne|1
-Czy światło słoneczne dociera do Ziemi w czasie krótszym niż kwadrans?|Tak;Nie|0
-Co rozchodzi się szybciej w ziemskiej atmosferze?|Światło;Dźwięk|0
+Czy słońce wschodzi na wschodzie czy na zachodzie?|Na wschodzie;Na zachodzie|0
+Co porusza się szybciej podczas burzy: błysk światła czy grzmot dźwięku?|Światło;Dźwięk|0
 `;
 
 window.QUIZ_QUESTIONS_RAW.millionJasQ4Opts = `
