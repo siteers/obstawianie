@@ -43,7 +43,7 @@ display: flex; align-items: center; justify-content: center; gap: 10px;
 margin-bottom: 8px; padding: 6px 12px; background: rgba(255,255,255,0.04);
 border-radius: 30px; border: 1px solid #222;
 }
-.player-mini-bar img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); display: none; }
+.player-mini-bar img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); display: none; }
 .player-mini-bar span { font-size: 13px; font-weight: 900; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; }
 .status-top { font-size: 13px; color: #888; text-transform: uppercase; margin-bottom: 10px; letter-spacing: 1.5px; font-weight: bold; cursor: pointer; user-select: none; }
 
@@ -112,36 +112,57 @@ padding: 0; outline: none; box-sizing: border-box; font-family: monospace; caret
 .full-phrase-box { width: 100%; margin-top: 8px; padding-top: 10px; border-top: 1px dashed #444; display: flex; flex-direction: column; gap: 8px; }
 .full-phrase-input { width: 100%; font-size: 17px; padding: 12px; text-align: center; border-radius: 10px; border: 2px solid var(--gold); background: #000; color: #fff; text-transform: uppercase; box-sizing: border-box; font-weight: bold; }
 
-/* RUNDA 5: POSTAW NA MILION */
+/* RUNDA 5: POSTAW NA STO PUNKTÓW (PRZYJAZNY INTERFEJS ŻETONOWY) */
 #ui-r5-million { display: none; flex-direction: column; gap: 10px; width: 100%; }
-.mil-pad-header { background: #111; border: 2px solid var(--gold); border-radius: 14px; padding: 12px; font-size: 14px; font-weight: bold; box-shadow: 0 0 15px rgba(212,175,55,0.2); }
-.mil-pad-qtext { font-size: 15px; color: #fff; margin: 6px 0; line-height: 1.3; }
+.mil-pad-header { background: linear-gradient(160deg, #111827, #090f1c); border: 2px solid var(--gold); border-radius: 16px; padding: 12px; font-size: 14px; font-weight: bold; box-shadow: 0 0 18px rgba(212,175,55,0.22); }
+.mil-pad-top-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.mil-timer-pill { background: rgba(255, 71, 87, 0.2); border: 1.5px solid #ff4757; color: #ff6b81; padding: 4px 10px; border-radius: 20px; font-size: 14px; font-weight: 900; }
+.mil-pad-qtext { font-size: 15.5px; color: #fff; margin: 6px 0 8px; line-height: 1.32; }
+.mil-pool-bar-wrap { background: #000; border: 1px solid #334155; border-radius: 10px; height: 12px; overflow: hidden; margin: 6px 0 4px; }
+.mil-pool-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f1c40f, #2ed573); transition: width 0.2s ease; }
+.mil-quick-toolbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.btn-mil-tool { background: #1e293b; border: 1.5px solid #64748b; color: #e2e8f0; border-radius: 10px; padding: 9px 6px; font-size: 12.5px; font-weight: 900; cursor: pointer; text-transform: uppercase; }
+.btn-mil-tool.split-btn { border-color: var(--cyan); color: var(--cyan); background: rgba(0, 212, 255, 0.1); }
+.btn-mil-tool.clear-btn { border-color: #ff4757; color: #fda4af; background: rgba(255, 71, 87, 0.1); }
+.btn-mil-tool:active { transform: scale(0.95); }
+
 .mil-pad-card {
-background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
-border: 2px solid #475569; border-radius: 14px; padding: 10px;
+background: linear-gradient(145deg, #162033 0%, #0b1220 100%);
+border: 2px solid #334155; border-left: 6px solid var(--cyan);
+border-radius: 15px; padding: 11px;
 display: flex; flex-direction: column; gap: 8px; transition: 0.2s;
 }
+.mil-pad-card.mil-c-0 { border-left-color: #f1c40f; }
+.mil-pad-card.mil-c-1 { border-left-color: #00d4ff; }
+.mil-pad-card.mil-c-2 { border-left-color: #2ed573; }
+.mil-pad-card.mil-c-3 { border-left-color: #ff4757; }
 .mil-pad-card.active-trap {
-border-color: #ffffff;
-background: linear-gradient(145deg, #7f1d1d 0%, #450a0a 100%);
-box-shadow: 0 0 15px rgba(255, 255, 255, 0.35);
+border-color: #ffd700;
+background: linear-gradient(145deg, #2b1d07 0%, #171104 100%);
+box-shadow: 0 0 16px rgba(255, 215, 0, 0.28);
 }
+.mil-pad-card.locked-empty { opacity: 0.48; border-style: dashed; }
 .mil-pad-top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.mil-pad-opt-title { font-size: 15px; font-weight: 900; color: #fff; text-align: left; flex: 1; }
-.mil-input-wrap { display: flex; align-items: center; gap: 4px; background: rgba(0,0,0,0.85); padding: 4px 8px; border-radius: 10px; border: 2px solid var(--gold); }
-.mil-manual-input {
-width: 68px; background: transparent; border: none; color: #ffd700;
-font-size: 20px; font-weight: 900; text-align: center; outline: none; padding: 2px;
-}
-.mil-input-unit { font-size: 12px; font-weight: 900; color: #cbd5e1; }
-.mil-pad-controls { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.mil-pad-opt-title { font-size: 15.5px; font-weight: 900; color: #fff; text-align: left; flex: 1; line-height: 1.25; }
+.mil-bet-pill { display: inline-flex; align-items: center; gap: 5px; background: rgba(0,0,0,0.8); border: 2px solid #475569; border-radius: 12px; padding: 5px 10px; min-width: 74px; justify-content: center; }
+.mil-pad-card.active-trap .mil-bet-pill { border-color: var(--gold); background: rgba(255, 215, 0, 0.15); }
+.mil-bet-val { font-size: 19px; font-weight: 900; color: #ffd700; }
+.mil-bet-unit { font-size: 11px; font-weight: 900; color: #cbd5e1; }
+.mil-card-bar { height: 6px; width: 100%; background: rgba(255,255,255,0.08); border-radius: 6px; overflow: hidden; }
+.mil-card-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f59e0b, #fde047); transition: width 0.2s ease; }
+.mil-pad-controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
 .btn-mil-step {
-background: #0f172a; color: var(--cyan); border: 1px solid var(--cyan); border-radius: 8px;
-padding: 9px 2px; font-size: 13px; font-weight: 900; cursor: pointer; touch-action: manipulation;
+background: #0f172a; color: #fff; border: 2px solid var(--cyan); border-radius: 10px;
+padding: 12px 4px; font-size: 15px; font-weight: 900; cursor: pointer; touch-action: manipulation;
 }
-.btn-mil-step.zero-btn { color: #ff4757; border-color: #ff4757; }
-.btn-mil-step.max-btn { color: var(--gold); border-color: var(--gold); background: rgba(212,175,55,0.15); }
-.btn-mil-step:active { transform: scale(0.93); background: var(--cyan); color: #000; }
+.btn-mil-step.minus-btn { color: #ff6b81; border-color: #ff4757; background: rgba(255, 71, 87, 0.14); }
+.btn-mil-step.plus10-btn { color: #7dd3fc; border-color: #00d4ff; background: rgba(0, 212, 255, 0.14); }
+.btn-mil-step.plus20-btn { color: #86efac; border-color: #2ed573; background: rgba(46, 213, 115, 0.15); }
+.btn-mil-step.max-btn { color: #000; border-color: #fde047; background: linear-gradient(135deg, #fde047, #f59e0b); font-size: 13px; }
+.btn-mil-step:active:not(:disabled) { transform: scale(0.93); filter: brightness(1.25); }
+.btn-mil-step:disabled { opacity: 0.28; pointer-events: none; }
+.mil-locked-note { font-size: 12px; color: #94a3b8; font-weight: 800; padding: 6px 0 2px; }
+.btn-mil-confirm-pending { background: #334155 !important; color: #cbd5e1 !important; border-color: #64748b !important; box-shadow: none !important; animation: none !important; }
 
 .btn-submit { background: var(--cyan); color: #000; font-size: 17px; font-weight: 900; padding: 15px; border: none; border-radius: 10px; cursor: pointer; text-transform: uppercase; width: 100%; }
 .btn-submit.gold-btn { background: var(--gold); color: #000; }
@@ -285,19 +306,27 @@ padding: 10px 2px; font-size: 13px; font-weight: 900; cursor: pointer;
 <div class="feedback-msg" id="wheelFeedback"></div>
 </div>
 
-<!-- RUNDA 5: POSTAW NA MILION -->
+<!-- RUNDA 5: POSTAW NA STO PUNKTÓW -->
 <div id="ui-r5-million">
 <div class="mil-pad-header">
-<div style="color:var(--gold); font-size:15px;" id="milPadTitle">PYTANIE 1/5</div>
-<div style="font-size:14px; color:#ff4757; font-weight:900; margin-top:3px;">⏳ CZAS NA ROZŁOŻENIE: <span id="milPadTimer">45s</span> (nierozłożone przepadają!)</div>
+<div class="mil-pad-top-meta">
+<div style="color:var(--gold); font-size:15px; font-weight:900;" id="milPadTitle">PYTANIE 1/5</div>
+<div class="mil-timer-pill">⏳ <span id="milPadTimer">45s</span></div>
+</div>
 <div class="mil-pad-qtext" id="milPadQuestionText">...</div>
-<div style="margin-top:4px;">DO ROZDZIELENIA POZOSTAŁO: <b id="milPadUnallocated" style="color:#f1c40f; font-size:20px;">200 PKT</b></div>
-<div style="font-size:12px; color:#cbd5e1; margin-top:3px;" id="milPadRuleInfo">Możesz wpisać punkty ręcznie lub użyć przycisków (min. 1 zapadnia musi zostać pusta!)</div>
+<div style="font-size:14px;">ZOSTAŁO DO POSTAWIENIA: <b id="milPadUnallocated" style="color:#f1c40f; font-size:22px;">100 PKT</b></div>
+<div class="mil-pool-bar-wrap"><div class="mil-pool-bar-fill" id="milPoolBarFill"></div></div>
+<div style="font-size:12px; color:#cbd5e1;" id="milPadRuleInfo">Klikaj duże przyciski, aby rozłożyć punkty (min. 1 zapadnia pusta!)</div>
+<div class="mil-quick-toolbar" id="milQuickToolbar">
+<button type="button" class="btn-mil-tool split-btn" onclick="splitMilEvenly()">⚖️ Podziel po równo</button>
+<button type="button" class="btn-mil-tool clear-btn" onclick="clearAllMilBets()">🧹 Wyczyść wszystko</button>
 </div>
-<div id="milPadCardsContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+</div>
+<div id="milPadCardsContainer" style="display:flex; flex-direction:column; gap:9px;"></div>
 <div class="feedback-msg" id="milPadFeedback"></div>
-<button class="btn-ready" style="padding:16px;" onclick="submitMillionBets(false)">🔒 ZATWIERDŹ ROZKŁAD NA ZAPADNIACH</button>
+<button class="btn-ready btn-mil-confirm-pending" id="btnSubmitMil" style="padding:16px;" onclick="submitMillionBets(false)">⏳ ROZDZIEL JESZCZE 100 PKT</button>
 </div>
+  
 
 <div class="nominate-area" id="ui-nominate">
 <h3 style="color:#d4af37; margin-bottom: 5px;">TY WYBIERASZ!</h3>
@@ -404,7 +433,7 @@ let tileInputs = [];
 let targetLetters = [];
 
 let localMilBets = [0, 0, 0, 0];
-let localMilTotalPool = 200;
+let localMilTotalPool = 100;
 let localMilMaxTraps = 3;
 let milLiveSyncTimer = null;
 let milLocalCountdown = null;
@@ -788,7 +817,7 @@ window.sendClosestGuess();
 });
 
 // ============================================================================
-// RUNDA 5: POSTAW NA MILION
+// RUNDA 5: POSTAW NA STO PUNKTÓW (PRZYJAZNY INTERFEJS ŻETONOWY)
 // ============================================================================
 function syncLiveMillionBetsToFirebase(immediate = false) {
 clearTimeout(milLiveSyncTimer);
@@ -810,75 +839,133 @@ const letters = ["A", "B", "C", "D"];
 const container = document.getElementById('milPadCardsContainer');
 container.innerHTML = "";
 
+const toolbar = document.getElementById('milQuickToolbar');
+if (toolbar) toolbar.style.display = maxTraps === 1 ? "none" : "grid";
+
 optionsList.forEach((optText, idx) => {
 const card = document.createElement('div');
-card.className = "mil-pad-card";
+card.className = `mil-pad-card mil-c-${idx % 4}`;
 card.id = `mil-pad-card-${idx}`;
+if (maxTraps === 1) {
 card.innerHTML = `
 <div class="mil-pad-top-row">
-<div class="mil-pad-opt-title">🖥️ ${letters[idx]}: ${optText}</div>
-<div class="mil-input-wrap">
-<input type="number" class="mil-manual-input" id="mil-pad-inp-${idx}" value="0" min="0" inputmode="numeric"
-onfocus="if(this.value==='0') this.value='';"
-onblur="if(this.value==='') { this.value='0'; window.onMilManualInput(${idx}, '0'); }"
-oninput="window.onMilManualInput(${idx}, this.value)">
-<span class="mil-input-unit">PKT</span>
+<div class="mil-pad-opt-title">${letters[idx]}: ${optText}</div>
+<div class="mil-bet-pill"><span class="mil-bet-val" id="mil-val-${idx}">0</span><span class="mil-bet-unit">PKT</span></div>
 </div>
-</div>
-<div class="mil-pad-controls">
-<button type="button" class="btn-mil-step zero-btn" onclick="adjustMilBet(${idx}, 'ZERO')">0</button>
-<button type="button" class="btn-mil-step" onclick="adjustMilBet(${idx}, -25)">-25</button>
-<button type="button" class="btn-mil-step" onclick="adjustMilBet(${idx}, -10)">-10</button>
-<button type="button" class="btn-mil-step" onclick="adjustMilBet(${idx}, 10)">+10</button>
-<button type="button" class="btn-mil-step" onclick="adjustMilBet(${idx}, 25)">+25</button>
-<button type="button" class="btn-mil-step max-btn" onclick="adjustMilBet(${idx}, 'MAX')">MAX</button>
-</div>
+<div class="mil-card-bar"><div class="mil-card-bar-fill" id="mil-bar-${idx}"></div></div>
+<button type="button" class="btn-mil-step max-btn" style="width:100%; padding:14px; font-size:16px;" onclick="selectSingleMilTrap(${idx})">🔥 POSTAW WSZYSTKO (${totalPts} PKT) NA ${letters[idx]}</button>
 `;
+} else {
+card.innerHTML = `
+<div class="mil-pad-top-row">
+<div class="mil-pad-opt-title">${letters[idx]}: ${optText}</div>
+<div class="mil-bet-pill"><span class="mil-bet-val" id="mil-val-${idx}">0</span><span class="mil-bet-unit">PKT</span></div>
+</div>
+<div class="mil-card-bar"><div class="mil-card-bar-fill" id="mil-bar-${idx}"></div></div>
+<div class="mil-pad-controls" id="mil-ctrl-${idx}">
+<button type="button" class="btn-mil-step minus-btn" id="mil-m10-${idx}" onclick="adjustMilBet(${idx}, -10)">-10</button>
+<button type="button" class="btn-mil-step plus10-btn" id="mil-p10-${idx}" onclick="adjustMilBet(${idx}, 10)">+10</button>
+<button type="button" class="btn-mil-step plus20-btn" id="mil-p20-${idx}" onclick="adjustMilBet(${idx}, 20)">+20</button>
+<button type="button" class="btn-mil-step max-btn" id="mil-max-${idx}" onclick="adjustMilBet(${idx}, 'MAX')">RESZTA</button>
+</div>
+<div class="mil-locked-note" id="mil-locknote-${idx}" style="display:none;">🔒 Ta zapadnia zostaje pusta (limit ${maxTraps} obstawionych)</div>
+`;
+}
 container.appendChild(card);
 });
 refreshMillionPadSummary();
 }
 
-function refreshMillionPadSummary(skipInputIdx = -1) {
+function refreshMillionPadSummary() {
 const allocated = localMilBets.reduce((a, b) => a + b, 0);
-const rem = localMilTotalPool - allocated;
+const rem = Math.max(0, localMilTotalPool - allocated);
+const activeTrapsCount = localMilBets.filter(v => v > 0).length;
+
 const unallocEl = document.getElementById('milPadUnallocated');
 if (unallocEl) {
-unallocEl.innerText = `${rem} PKT`;
-unallocEl.style.color = rem === 0 ? "#2ed573" : (rem < 0 ? "#ff4757" : "#f1c40f");
+unallocEl.innerText = rem === 0 ? "✅ 0 PKT (GOTOWE!)" : `${rem} PKT`;
+unallocEl.style.color = rem === 0 ? "#2ed573" : "#f1c40f";
 }
+const barFill = document.getElementById('milPoolBarFill');
+if (barFill) {
+const pct = localMilTotalPool > 0 ? Math.min(100, Math.round((allocated / localMilTotalPool) * 100)) : 100;
+barFill.style.width = `${pct}%`;
+}
+
 localMilBets.forEach((val, idx) => {
-const inp = document.getElementById(`mil-pad-inp-${idx}`);
-if (inp && idx !== skipInputIdx) inp.value = val;
+const valEl = document.getElementById(`mil-val-${idx}`);
+if (valEl) valEl.innerText = val;
+const cBar = document.getElementById(`mil-bar-${idx}`);
+if (cBar) cBar.style.width = localMilTotalPool > 0 ? `${Math.round((val / localMilTotalPool) * 100)}%` : "0%";
 const card = document.getElementById(`mil-pad-card-${idx}`);
-if (card) card.classList.toggle('active-trap', val > 0);
+const isLockedEmpty = (localMilMaxTraps > 1 && val === 0 && activeTrapsCount >= localMilMaxTraps);
+if (card) {
+card.classList.toggle('active-trap', val > 0);
+card.classList.toggle('locked-empty', isLockedEmpty);
+}
+const ctrl = document.getElementById(`mil-ctrl-${idx}`);
+const lockNote = document.getElementById(`mil-locknote-${idx}`);
+if (ctrl && lockNote) {
+ctrl.style.display = isLockedEmpty ? "none" : "grid";
+lockNote.style.display = isLockedEmpty ? "block" : "none";
+}
+const m10 = document.getElementById(`mil-m10-${idx}`);
+const p10 = document.getElementById(`mil-p10-${idx}`);
+const p20 = document.getElementById(`mil-p20-${idx}`);
+const bMax = document.getElementById(`mil-max-${idx}`);
+if (m10) m10.disabled = (val <= 0);
+if (p10) p10.disabled = (rem <= 0);
+if (p20) p20.disabled = (rem <= 0);
+if (bMax) {
+bMax.disabled = (rem <= 0);
+bMax.innerText = rem > 0 ? (rem === localMilTotalPool ? "CAŁOŚĆ" : `+${rem}`) : "MAX";
+}
 });
+
+const btnSub = document.getElementById('btnSubmitMil');
+if (btnSub) {
+if (rem === 0) {
+btnSub.classList.remove('btn-mil-confirm-pending');
+btnSub.innerText = `🔒 ZATWIERDŹ (${localMilTotalPool} PKT)!`;
+} else {
+btnSub.classList.add('btn-mil-confirm-pending');
+btnSub.innerText = `⏳ ROZDZIEL JESZCZE ${rem} PKT`;
+}
+}
 syncLiveMillionBetsToFirebase();
 }
 
-window.onMilManualInput = (idx, rawVal) => {
+window.selectSingleMilTrap = (idx) => {
 document.getElementById('milPadFeedback').innerText = "";
-let parsed = parseInt(rawVal, 10);
-if (isNaN(parsed) || parsed < 0) parsed = 0;
-const otherAllocated = localMilBets.reduce((acc, v, i) => i === idx ? acc : acc + v, 0);
-const maxPossibleHere = Math.max(0, localMilTotalPool - otherAllocated);
-const activeTrapsCount = localMilBets.filter((v, i) => (i === idx ? parsed : v) > 0).length;
-if (parsed > 0 && activeTrapsCount > localMilMaxTraps) {
-document.getElementById('milPadFeedback').innerText = `⛔ MOŻESZ OBSTAWIĆ MAKSYMALNIE ${localMilMaxTraps} ZAPADNIE (MIN. 1 MUSI ZOSTAĆ PUSTA)!`;
-localMilBets[idx] = 0;
-const inp = document.getElementById(`mil-pad-inp-${idx}`);
-if (inp) inp.value = 0;
+localMilBets = localMilBets.map((_, i) => i === idx ? localMilTotalPool : 0);
 refreshMillionPadSummary();
-return;
+};
+
+window.clearAllMilBets = () => {
+document.getElementById('milPadFeedback').innerText = "";
+localMilBets = localMilBets.map(() => 0);
+refreshMillionPadSummary();
+};
+
+window.splitMilEvenly = () => {
+document.getElementById('milPadFeedback').innerText = "";
+const chosenIndices = localMilBets.map((v, i) => v > 0 ? i : -1).filter(i => i >= 0);
+let targets = [];
+if (chosenIndices.length >= 2 && chosenIndices.length <= localMilMaxTraps) {
+targets = chosenIndices;
+} else {
+const count = Math.min(localMilMaxTraps, localMilBets.length);
+for (let i = 0; i < count; i++) targets.push(i);
 }
-if (parsed > maxPossibleHere) {
-parsed = maxPossibleHere;
-document.getElementById('milPadFeedback').innerText = `ℹ️ Automatycznie dopasowano do pozostałej puli (${maxPossibleHere} PKT).`;
-const inp = document.getElementById(`mil-pad-inp-${idx}`);
-if (inp) inp.value = parsed;
-}
-localMilBets[idx] = parsed;
-refreshMillionPadSummary(idx);
+if (targets.length === 0) return;
+localMilBets = localMilBets.map(() => 0);
+const base = Math.floor(localMilTotalPool / targets.length);
+let leftover = localMilTotalPool - base * targets.length;
+targets.forEach(idx => {
+localMilBets[idx] = base + (leftover > 0 ? 1 : 0);
+if (leftover > 0) leftover--;
+});
+refreshMillionPadSummary();
 };
 
 window.adjustMilBet = (idx, delta) => {
@@ -893,7 +980,7 @@ else newVal = Math.max(0, Math.min(maxPossibleHere, currentVal + delta));
 
 const activeTrapsCount = localMilBets.filter((v, i) => (i === idx ? newVal : v) > 0).length;
 if (newVal > 0 && activeTrapsCount > localMilMaxTraps) {
-document.getElementById('milPadFeedback').innerText = `⛔ MOŻESZ OBSTAWIĆ MAKSYMALNIE ${localMilMaxTraps} ZAPADNIE (MIN. 1 MUSI ZOSTAĆ PUSTA)!`;
+document.getElementById('milPadFeedback').innerText = `⛔ ZOSTAW PRZYNAJMNIEJ 1 ZAPADNIĘ PUSTĄ (MAX ${localMilMaxTraps})!`;
 return;
 }
 localMilBets[idx] = newVal;
@@ -911,9 +998,7 @@ return;
 }
 if (allocated !== localMilTotalPool) {
 const diff = localMilTotalPool - allocated;
-document.getElementById('milPadFeedback').innerText = diff > 0
-? `⚠️ ROZDZIEL WSZYSTKIE PUNKTY! ZOSTAŁO JESZCZE: ${diff} PKT!`
-: `⚠️ WPISANO ZA DUŻO O ${Math.abs(diff)} PKT! SUMA MUSI WYNOSIĆ ${localMilTotalPool} PKT!`;
+document.getElementById('milPadFeedback').innerText = `⚠️ ROZDZIEL WSZYSTKIE PUNKTY! ZOSTAŁO JESZCZE: ${diff} PKT!`;
 return;
 }
 if (localMilBets.filter(v => v > 0).length > localMilMaxTraps) {
@@ -1146,20 +1231,20 @@ return;
 }
 }
 
-// RUNDA 5: POSTAW NA MILION
+// RUNDA 5: POSTAW NA STO PUNKTÓW
 if (currentState.round === 5) {
 const pName = getDisplayName(currentState.nominated);
-const currentPoolPts = currentState.milCurrentPts !== undefined ? currentState.milCurrentPts : 200;
+const currentPoolPts = currentState.milCurrentPts !== undefined ? currentState.milCurrentPts : 100;
 
 if (currentState.status === "r5_mil_wait_ready") {
 clearInterval(milLocalCountdown);
 if (currentState.nominated === myName) {
-document.getElementById('padStatus').innerText = `💰 POSTAW NA MILION - TWOJA KOLEJ!`;
+document.getElementById('padStatus').innerText = `💰 POSTAW NA STO PUNKTÓW - TWOJA KOLEJ!`;
 document.getElementById('readyInfoText').innerHTML = `Teraz Twoja kolej przy zapadniach, <b style="color:var(--gold);">${pName.toUpperCase()}</b>!<br>Masz na starcie <b>${currentPoolPts} punktów</b>, 5 pytań i <b>45 sekund</b> po każdym pytaniu (nierozłożone punkty przepadają!).`;
 document.getElementById('btnReadyAction').innerText = `💰 STARTUJEMY!`;
 document.getElementById('ui-ready').style.display = 'flex';
 } else {
-document.getElementById('padStatus').innerText = `💰 POSTAW NA MILION: GRA ${pName.toUpperCase()}`;
+document.getElementById('padStatus').innerText = `💰 POSTAW NA STO PUNKTÓW: GRA ${pName.toUpperCase()}`;
 lockedEl.classList.add('speak-msg');
 lockedEl.style.display = 'block';
 lockedEl.innerText = `TERAZ PRZY ZAPADNIACH GRA: ${pName.toUpperCase()}!\nCZEKAMY AŻ KLIKNIE START...`;
@@ -1168,7 +1253,7 @@ return;
 }
 if (currentState.nominated !== myName) {
 clearInterval(milLocalCountdown);
-document.getElementById('padStatus').innerText = `💰 POSTAW NA MILION: GRA ${pName.toUpperCase()}`;
+document.getElementById('padStatus').innerText = `💰 POSTAW NA STO PUNKTÓW: GRA ${pName.toUpperCase()}`;
 lockedEl.classList.add('speak-msg');
 lockedEl.style.display = 'block';
 lockedEl.innerText = `TERAZ PRZY ZAPADNIACH GRA: ${pName.toUpperCase()}!\nPYTANIE ${currentState.milQNum || 1}/5 (W GRZE: ${currentPoolPts} PKT)\nOBSERWUJ ZAPADNIE NA TELEWIZORZE!`;
@@ -1184,14 +1269,14 @@ return;
 }
 if (currentState.status === "r5_mil_betting") {
 document.body.classList.add('keyboard-mode');
-document.getElementById('padStatus').innerText = `💰 POSTAW NA MILION - ROZDZIEL PUNKTY!`;
+document.getElementById('padStatus').innerText = `💰 POSTAW NA STO PUNKTÓW - ROZDZIEL PUNKTY!`;
 document.getElementById('ui-r5-million').style.display = 'flex';
-document.getElementById('milPadTitle').innerText = `PYTANIE ${currentState.milQNum || 1}/5 (W GRZE: ${currentPoolPts} PKT)`;
+document.getElementById('milPadTitle').innerText = `PYTANIE ${currentState.milQNum || 1}/5 • W GRZE: ${currentPoolPts} PKT`;
 document.getElementById('milPadQuestionText').innerText = currentState.question || "";
 const maxT = currentState.milMaxTraps || 3;
 document.getElementById('milPadRuleInfo').innerText = maxT === 1
-? `FINAŁ VA BANQUE! Wpisz lub postaw całą kwotę (${currentPoolPts} PKT) na 1 wybraną zapadnię!`
-: `Wpisz punkty ręcznie lub użyj przycisków (max ${maxT} zapadnie, min. 1 musi zostać pusta!)`;
+? `🔥 FINAŁ VA BANQUE! Wybierz 1 odpowiedź i postaw wszystkie ${currentPoolPts} PKT!`
+: `Klikaj przyciski (+10 / +20 / RESZTA) — możesz obstawić max ${maxT} zapadnie!`;
 
 const containerEl = document.getElementById('milPadCardsContainer');
 const betTickKey = currentState.tick || currentState.speechTick;
@@ -1239,7 +1324,7 @@ const totalSaved = currentState.milSavedTotal || 0;
 document.getElementById('padStatus').innerText = `KONIEC TWOJEJ SERII!`;
 if (totalSaved > 0) lockedEl.classList.add('win-msg');
 lockedEl.style.display = 'block';
-lockedEl.innerText = `KONIEC GRY POSTAW NA MILION!\nZDOBYWASZ DO GŁÓWNEJ TABELI: +${totalSaved} PKT!`;
+lockedEl.innerText = `KONIEC GRY POSTAW NA STO PUNKTÓW!\nZDOBYWASZ DO GŁÓWNEJ TABELI: +${totalSaved} PKT!`;
 return;
 }
 }
