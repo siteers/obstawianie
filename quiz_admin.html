@@ -140,9 +140,9 @@ select { padding: 12px; font-size: 15px; margin-right: 10px; border-radius: 8px;
 <select id="roundSel" onchange="window.updateRemainingCounterUI && window.updateRemainingCounterUI()">
 <option value="1">Runda 1: Wyścig ABCD (15 pytań | 12s po lektorze | Losowe ABCD)</option>
 <option value="2">Runda 2: 🔥 GORĄCA BOMBA (1 Tura: 1:15 - 1:45 min | Sztywny podział na 16 pul!)</option>
-<option value="3">Runda 3: 🎯 KTO NAJBLIŻEJ? (5 pytań | 20s po lektorze | Oś liczbowa z awatarami + Bonus +10 za ideał!)</option>
+<option value="3">Runda 3: 🎯 KTO NAJBLIŻEJ? (15 pytań | 20s po lektorze | Oś liczbowa z awatarami + Bonus +10 za ideał!)</option>
 <option value="4">Runda 4: 🔤 Odsłanianie Hasła (5 haseł | 60s | Litery lub całe hasło bez kar!)</option>
-<option value="5">Runda 5: 💰 POSTAW NA MILION (Po 5 pytań na gracza | 45s po lektorze | Bez powtórek w 16 pulach!)</option>
+<option value="5">Runda 5: 💰 POSTAW NA STO PUNKTÓW (Po 5 pytań na gracza | 100 PKT | 45s po lektorze | Bez powtórek w 16 pulach!)</option>
 <option value="6">Runda 6: ⚡ Ryzyko - Wybieranie gracza (24 pytania | ±20 pkt sam / ±10 pkt rywal)</option>
 <option value="7">Runda 7: 🎡 KOŁO I TAJNE OBSTAWIANIE W CIEMNO (16 pytań | Stoper 20s | Sprawiedliwe losowanie remisów)</option>
 </select><br>
@@ -191,90 +191,249 @@ window.addEventListener('error', (e) => showError(e.message));
 const firebaseConfig = { apiKey: "AIzaSyCEEVCSx2uOOggu_4y_gUo4WMyKqf-HlKI", authDomain: "obstaiwanie.firebaseapp.com", projectId: "obstaiwanie" };
 const db = getFirestore(initializeApp(firebaseConfig));
 
-// --- BAZA 80 PYTAŃ DO NOWEJ RUNDY 3: "KTO NAJBLIŻEJ?" (16 PUL x 5 PYTAŃ) ---
+// --- BAZA 240 PYTAŃ DO RUNDY 3: "KTO NAJBLIŻEJ?" (16 PUL x 15 PYTAŃ: Pule 1–10 familijne | 11–14 dzieci trudniejsze | 15–16 dorośli HARD) ---
 const closestR3Raw = `
 Ile liter liczy oficjalny polski alfabet (razem z polskimi znakami, bez Q, V, X)?|32|liter
 Ile punktów wynosi maksymalny wynik, jaki można zdobyć w jednej perfekcyjnej grze w kręgle?|300|pkt
 Ile punktów łącznie (zdrowie, osłona i nadtarcza) ma gracz z pełnym paskiem w trybie Zero Budowania w Fortnite?|250|pkt
 Ile minut trwa regulaminowy mecz hokeja na lodzie (trzy tercje razem, bez przerw)?|60|min
 Ile czarnych i białych pól znajduje się łącznie na klasycznej szachownicy?|64|pól
+Ile dni trwa najkrótsza ciąża u chomika syryjskiego?|16|dni
+Ile kości ma w swojej szyi żyrafa?|7|kości
+Ile sekund liczy dokładnie jeden kwadrans (15 minut)?|900|s
+Ile centymetrów ma w przybliżeniu długość standardowego zeszytu w formacie A4?|30|cm
+Ile zębów mlecznych ma małe dziecko zanim zaczną mu wypadać?|20|zębów
+W którym roku odbyła się kinowa premiera pierwszej części filmu 'Kraina Lodu' (Frozen)?|2013|r.
+Ilu zawodników jednej drużyny gra naraz na boisku w klasycznej odmianie rugby?|15|graczy
+Ile nóg ma łącznie pięć pająków i trzy biedronki?|58|nóg
+Ile metrów długości ma standardowy basen olimpijski?|50|m
+Ile kilometrów na godzinę potrafi pobiec w sprincie gepard (rekord)?|112|km/h
 Ile minut liczy dokładnie jedna pełna doba (24 godziny)?|1440|min
 W którym roku odbyły się pierwsze nowożytne Igrzyska Olimpijskie w Atenach?|1896|r.
 W którym roku odbyła się kinowa premiera pierwszej części filmu animowanego 'Toy Story'?|1995|r.
 W którym roku odbyła się kinowa premiera pierwszej części filmu 'Shrek'?|2001|r.
 Ile stałych zębów ma w pysku dorosły pies?|42|zęby
+Ile metrów wysokości może osiągnąć dorosła żyrafa (najwyższy ssak lądowy)?|6|m
+Ile minut trwa standardowy regulaminowy mecz piłki ręcznej (dwie połowy razem)?|60|min
+Ile miesięcy trwa ciąża u słonia afrykańskiego (najdłuższa u ssaków lądowych)?|22|mies.
+W którym roku otwarto w Zatorze park rozrywki Energylandia?|2014|r.
+Ile pól ma plansza do klasycznej gry planszowej Monopoly (wliczając narożniki)?|40|pól
+Ile lat może dożyć najstarszy znany gatunek żółwia olbrzymiego (np. słynny Jonathan)?|190|lat
+Ile gramów waży standardowa tabliczka czekolady sprzedawana w sklepie?|100|g
+Ile palców u obu rąk i obu stóp ma łącznie siedmioro dzieci?|140|palców
+Ile godzin w ciągu jednej doby przesypia przeciętny koala na drzewie eukaliptusa?|20|godz.
+W którym roku wydano na świecie pierwszą grę z serii 'Super Mario Bros.'?|1985|r.
 W którym roku założono duńską firmę produkującą klocki LEGO?|1932|r.
 Ile kilometrów wynosi średnica Księżyca?|3474|km
 W którym roku Thomas Edison zaprezentował swoją działającą żarówkę elektryczną?|1879|r.
 Ile sekund potrzebuje światło ze Słońca, aby dotrzeć do Ziemi?|499|s
 W którym roku zatonął słynny transatlantyk 'Titanic'?|1912|r.
+Ile kilogramów może ważyć samiec największego lądowego drapieżnika – niedźwiedzia polarnego?|600|kg
+Ile centymetrów długości może mieć język dorosłej żyrafy?|45|cm
+Ile figur (białych i czarnych razem) stoi na szachownicy na samym początku partii szachów?|32|figury
+W którym roku powstał w Polsce słynny kanał telewizyjny Cartoon Network (wersja polska)?|1998|r.
+Ile dni liczą łącznie trzy miesiące wakacyjno-jesienne: lipiec, sierpień i wrzesień?|92|dni
+Ile metrów wysokości ma słynny pomnik Chrystusa Odkupiciela w Rio de Janeiro (z cokołem)?|38|m
+Ile kilogramów bambusa potrafi zjeść dorosła panda wielka w ciągu jednego dnia?|20|kg
+W którym roku odbyła się premiera filmu animowanego 'Gdzie jest Nemo'?|2003|r.
+Ile sekund trwa dokładnie jedna runda w boksie zawodowym?|180|s
+Ile kostek sześciennych tworzy klasyczną kostkę Rubika 3×3×3 (razem z niewidocznym środkiem)?|27|kostek
 W którym roku otwarto w Katowicach słynną halę widowiskowo-sportową Spodek?|1971|r.
 Ile stałych zębów ma dorosły kot domowy?|30|zębów
 Z ilu kości składa się szkielet dorosłego człowieka?|206|kości
 Ile metrów wysokości ma słynna Krzywa Wieża w Pizie?|56|m
 Ile klawiszy (białych i czarnych łącznie) posiada pełnowymiarowy fortepian koncertowy?|88|klawiszy
+W którym roku miała miejsce premiera pierwszej części filmu 'Auta' (Cars) studia Pixar?|2006|r.
+Ile kilometrów na godzinę może osiągnąć podczas biegu struś afrykański?|70|km/h
+Ile centymetrów wynosi wysokość standardowej obręczy kosza w koszykówce nad parkietem?|305|cm
+Ile litrów wody potrafi wypić bardzo spragniony wielbłąd za jednym razem?|100|litrów
+Ile minut trwa regulaminowy mecz koszykówki w Europie (bez przerw i dogrywek)?|40|min
+W którym roku w Polsce wprowadzono współczesne banknoty po denominacji (10, 20, 50, 100, 200 zł)?|1995|r.
+Ile kilometrów długości ma trasa słynnego biegu maratońskiego (w zaokrągleniu do pełnych km)?|42|km
+Ile ramion posiada większość gatunków rozgwiazd?|5|ramion
+Ile razy w ciągu jednej minuty uderza serce spokojnie siedzącego dorosłego człowieka (średnio)?|70|razy
+Ile minut trwa pełny mecz piłki nożnej seniorów razem z trzydziestominutową dogrywką (bez doliczonego czasu)?|120|min
 Ile metrów wysokości ma słynna Wieża Eiffla w Paryżu razem z antenami?|330|m
 Ile kilometrów na godzinę wynosi maksymalna dozwolona prędkość auta osobowego na autostradzie w Polsce?|140|km/h
 Ile kilometrów wynosi w linii prostej odległość z Katowic do Warszawy?|260|km
 Ile państw członkowskich należy do Organizacji Narodów Zjednoczonych (ONZ)?|193|państw
 Ile ziemskich dni trwa jeden pełny rok na Marsie?|687|dni
+W którym roku odbyła się premiera pierwszej części filmu 'Epoka Lodowcowa'?|2002|r.
+Ile kręgli przewrócisz maksymalnie, jeśli w bowlingu w dziesięciu rzutach za każdym razem zbijesz wszystkie?|100|kręgli
+Ile metrów wysokości ma słynna skocznia narciarska Wielka Krokiew w Zakopanem (rozmiar skoczni HS)?|140|m
+Ile kolorów (pól) ma łącznie sześć ścianek klasycznej kostki Rubika 3×3×3?|54|pola
+Ile kilometrów na godzinę potrafi płynąć najszybsza ryba świata – żaglica?|110|km/h
+Ile lat ma najstarszy dąb w Polsce – Dąb Bartek w Zagnańsku (według badań dendrologów)?|680|lat
+Ile minut trwa w przybliżeniu bezpośredni lot samolotem z Katowic do Paphos na Cyprze?|205|min
+Ile pionków (nie licząc figur) ma łącznie obu graczy na początku partii szachów?|16|pionków
+W którym roku powstała popularna platforma gier Roblox?|2006|r.
+Ile centymetrów wzrostu miał najwyższy zmierzony człowiek w historii (Robert Wadlow)?|272|cm
 Ile metrów pod ziemią znajduje się najgłębszy, IX poziom Kopalni Soli w Wieliczce?|327|m
 Ile metrów wysokości ma najwyższy wieżowiec w Polsce i UE – Varso Tower w Warszawie z iglicą?|310|m
 W którym roku ukazała się pierwsza publiczna wersja gry 'Minecraft'?|2009|r.
 Ile stopni Celsjusza wynosi średnia temperatura na powierzchni Słońca?|5500|°C
 Ile kart znajduje się w pełnej, standardowej talii gry UNO?|108|kart
+Ile metrów długości może osiągnąć największe zwierzę żyjące kiedykolwiek na Ziemi – płetwal błękitny?|30|m
+W którym roku wystartowała pierwsza gra z serii 'Angry Birds'?|2009|r.
+Ile stopni Celsjusza wynosi prawidłowa temperatura ciała zdrowego człowieka (zaokrąglona do pełnych stopni)?|37|°C
+Ile sekund w ciągu jednej godziny upływa dokładnie?|3600|s
+Ile punktów trzeba zdobyć, aby wygrać zwykłego seta w meczu siatkówki halowej (bez gry na przewagi)?|25|pkt
+Ile metrów długości ma jedna linia słynnej kolejki linowej 'Elka' w Parku Śląskim (po odbudowie)?|2185|m
+W którym roku odbyła się kinowa premiera filmu 'Harry Potter i Kamień Filozoficzny'?|2001|r.
+Ile gatunków pingwinów żyje obecnie na całej Ziemi?|18|gat.
+Ile kilogramów waży pełna walizka rejestrowana (standardowy limit w tanich liniach lotniczych)?|20|kg
+Ile miesięcy liczy dokładnie ćwierć wieku (25 lat)?|300|mies.
 Ile metrów nad poziomem morza ma najwyższy szczyt świata – Mount Everest?|8849|m
 Ile metrów wysokości ma słynny japoński wulkan Fudżi?|3776|m
 Ile kart bez jokerów znajduje się w klasycznej pełnej talii kart do gry?|52|karty
 Ile metrów wysokości ma Pałac Kultury i Nauki w Warszawie razem z iglicą?|237|m
 Ile kilometrów wynosi całkowita długość rzeki Odry?|854|km
+W którym roku pojawiła się w sprzedaży pierwsza konsola PlayStation (PS1)?|1994|r.
+Ile razy w ciągu jednej sekundy potrafi machnąć skrzydłami mały koliber?|70|razy
+Ile centymetrów średnicy ma standardowa pizza duża w większości pizzerii?|40|cm
+Ile lat trwała najsłynniejsza 'wojna stuletnia' między Anglią a Francją?|116|lat
+Ile metrów wysokości ma słynna wieża zegarowa Big Ben (Elizabeth Tower) w Londynie?|96|m
+W którym roku otwarto pierwszy park rozrywki Disneyland w Kalifornii?|1955|r.
+Ile dni w roku kalendarzowym mają łącznie cztery miesiące liczące po 30 dni (kwiecień, czerwiec, wrzesień, listopad)?|120|dni
+Ile metrów długości ma cały siedmioczłonowy pociąg Pendolino kursujący w Polsce?|187|m
+Ile gatunków wielkich kotów należy do rodzaju Panthera (lew, tygrys, jaguar, lampart, irbis)?|5|gat.
+Ile stopni Celsjusza wynosi temperatura wrzenia wody na poziomie morza?|100|°C
 W którym roku powstał serwis internetowy YouTube?|2005|r.
 Ile metrów nad poziomem morza ma Śnieżka – najwyższy szczyt Karkonoszy?|1603|m
 Ile metrów nad poziomem morza ma najwyższy szczyt Bieszczadów po stronie polskiej – Tarnica?|1346|m
 Ile metrów wysokości ma Statua Wolności w Nowym Jorku razem z cokołem?|93|m
 Ile metrów nad poziomem morza ma polski wierzchołek najwyższego szczytu Polski – Rysów?|2499|m
+W którym roku odbyła się kinowa premiera animacji 'Madagaskar'?|2005|r.
+Ile tysięcy kilometrów kwadratowych zajmuje w przybliżeniu powierzchnia Polski?|312|tys. km²
+Ile kilogramów może ważyć największy dorosły słoń afrykański?|6000|kg
+Ile lat rządził Polską pierwszy koronowany król Bolesław Chrobry jako książę i król łącznie?|33|lata
+Ile milimetrów długości ma dokładnie pół metra?|500|mm
+Ile dni trwa w przybliżeniu letnia przerwa wakacyjna w polskich szkołach?|68|dni
+W którym roku odbyły się w Polsce i na Ukrainie piłkarskie Mistrzostwa Europy Euro?|2012|r.
+Ile punktów wart jest celny strzał w sam środek tarczy w łucznictwie olimpijskim?|10|pkt
+Ile metrów ma długość boiska do koszykówki (według zasad FIBA)?|28|m
+Ile gramów waży standardowa piłka nożna rozmiar 5 na meczu?|430|g
 Ile państw należy obecnie do Unii Europejskiej?|27|państw
 Ile metrów długości ma słynne drewniane molo w Sopocie (część spacerowa wychodząca w morze)?|511|m
 Ile metrów długości ma pełnowymiarowe boisko piłkarskie na Stadionie Narodowym w Warszawie?|105|m
 Ile kilometrów długości ma polska linia brzegowa Morza Bałtyckiego (bez Zalewów)?|440|km
 W którym roku wydano pierwszą książkę o Harrym Potterze ('Kamień Filozoficzny')?|1997|r.
+W którym roku premierę miała pierwsza część filmu animowanego 'Kung Fu Panda'?|2008|r.
+Ile metrów wysokości ma słynny zamek Neuschwanstein w Bawarii (najwyższa wieża)?|65|m
+Ile centymetrów wysokości ma standardowa siatka w siatkówce mężczyzn?|243|cm
+Ile kilometrów na godzinę może osiągnąć podczas zjazdu najszybsza kolejka w Energylandii – Hyperion?|142|km/h
+Ile dni trwa pełny obieg Ziemi wokół Słońca (w zwykłym roku)?|365|dni
+Ile punktów można zdobyć za trafienie w potrójną dwudziestkę jedną lotką w grze w darta?|60|pkt
+Ile lat liczy sobie jedno stulecie i pół stulecia razem?|150|lat
+W którym roku powstał pierwszy film z serii 'Gwiezdne Wojny' (Nowa Nadzieja)?|1977|r.
+Ile zębów ma przeciętny krokodyl nilowy w swojej paszczy?|66|zębów
+Ile kilometrów długości ma w linii prostej wyspa Cypr z zachodu na wschód?|240|km
 Ile kilometrów długości ma najdłuższa rzeka w Polsce – Wisła?|1047|km
 Ile metrów wysokości ma najwyższa kolejka górska w Polsce – Hyperion w Energylandii?|77|m
 W którym roku odbyła się premiera oryginalnej animacji Disneya 'Król Lew'?|1994|r.
 Ile godzin liczy dokładnie jeden pełny tydzień (7 dób)?|168|godz.
 Ile metrów wysokości ma najwyższy budynek świata – Burdż Chalifa w Dubaju?|828|m
+W którym roku wystartowała gra mobilna 'Pokémon GO'?|2016|r.
+Ile metrów długości ma najdłuższy na świecie znany wąż – pyton siatkowy (rekord)?|10|m
+Ile minut trwają łącznie cztery godziny i kwadrans?|255|min
+Ile kilometrów wynosi w przybliżeniu odległość z Katowic do Krakowa drogą A4?|80|km
+W którym roku Polska zdobyła złoty medal Mistrzostw Świata w siatkówce mężczyzn w Katowicach (w Spodku)?|2014|r.
+Ile metrów wysokości ma Wielka Piramida Cheopsa w Gizie obecnie?|138|m
+Ile godzin trwa pełny obrót planety Jowisz wokół własnej osi (jedna doba na Jowiszu)?|10|godz.
+Ile liter ma angielskie słowo oznaczające 'odpowiedzialność' (responsibility)?|14|liter
+Ile metrów wysokości miała potężna rakieta Saturn V, która wyniosła ludzi na Księżyc?|111|m
+Ile metrów długości ma najdłuższy na świecie podmorski tunel drogowy Ryfast w Norwegii?|14400|m
 W którym roku założono najstarszą polską uczelnię – Akademię Krakowską (dziś UJ)?|1364|r.
 Ile metrów wysokości ma najwyższy wodospad na świecie – Salto Ángel w Wenezueli?|979|m
 W którym roku pierwszy człowiek – Jurij Gagarin – odbył lot orbitalny w kosmosie?|1961|r.
 W którym roku odbyła się premiera pierwszego pełnometrażowego filmu Disneya – 'Królewna Śnieżka'?|1937|r.
 Ile metrów głębokości ma najgłębsze miejsce w oceanach – Głębia Challengera w Rowie Mariańskim?|10984|m
+Ile kilometrów kwadratowych ma największe polskie jezioro – Śniardwy?|113|km²
+W którym roku Polska wygrała historyczną bitwę pod Wiedniem pod wodzą Jana III Sobieskiego?|1683|r.
+Ile metrów nad poziomem morza wznosi się najwyższy szczyt Tatr po stronie słowackiej – Gerlach?|2655|m
+Ile milionów kilometrów wynosi średnia odległość Ziemi od Słońca?|150|mln km
+Ile lat panował w Polsce król Kazimierz Wielki?|37|lat
+Ile kilometrów długości ma najdłuższa rzeka Ameryki Południowej – Amazonka?|6400|km
+W którym roku odbyła się premiera pierwszej części filmowej trylogii 'Władca Pierścieni'?|2001|r.
+Ile stopni poniżej zera wyniosła rekordowo niska temperatura zmierzona w Polsce w Siedlcach w 1940 roku?|41|°C mrozu
+Ile metrów długości ma słynny Golden Gate Bridge w San Francisco (całkowita długość mostu)?|2737|m
+Ile ton waży jeden dorosły płetwal błękitny (rekordowy osobnik)?|190|ton
 Ile kilometrów na godzinę wynosi rekordowa prędkość lotu nurkowego sokoła wędrownego?|389|km/h
 Ile metrów głębokości ma najgłębsze jezioro na świecie – syberyjski Bajkał?|1642|m
 Ile metrów nad poziomem morza ma najwyższy szczyt Alp – Mont Blanc?|4808|m
 Ile kilometrów wynosi długość ziemskiego równika?|40075|km
 Ile stopni w skali Fahrenheita odpowiada temperaturze wrzenia wody (100 °C)?|212|°F
+W którym roku wynaleziono i opatentowano telefon (Alexander Graham Bell)?|1876|r.
+Ile metrów wysokości ma słynny czynny wulkan Etna na Sycylii?|3357|m
+Ile dni trwa pełny rok na najbliższej nam sąsiedniej planecie – Wenus?|225|dni
+Ile tysięcy widzów mieści w przybliżeniu zmodernizowany Stadion Śląski w Chorzowie?|54|tys. miejsc
+W którym roku podpisano Konstytucję 3 Maja w Polsce?|1791|r.
+Ile kilometrów długości ma rzeka Warta?|808|km
+Ile metrów wysokości ma wznoszący się w Barcelonie kościół Sagrada Família (planowana wysokość głównej wieży)?|172|m
+Ile tysięcy razy w ciągu jednego dnia bije średnio ludzkie serce?|100|tys. razy
+W którym roku odbyły się pierwsze Zimowe Igrzyska Olimpijskie w Chamonix?|1924|r.
+Ile procent powierzchni Ziemi zajmują morza i oceany?|71|%
 Ile kilometrów długości ma najdłuższa rzeka w Europie – Wołga?|3531|km
 Ile kilometrów wynosi średnia odległość od Ziemi do Księżyca?|384400|km
 Ile metrów wysokości ma słynna zapora wodna nad Jeziorem Solińskim w Bieszczadach?|82|m
 Ile dni trwa pełny rok na najbliższej Słońcu planecie – Merkurym?|88|dni
 Ile metrów głębokości ma najgłębsze jezioro w Polsce – jezioro Hańcza?|108|m
+W którym roku bracia Wright wykonali pierwszy udany lot samolotem silnikowym?|1903|r.
+Ile metrów nad poziomem morza wznosi się najwyższy szczyt Beskidów Zachodnich – Babia Góra?|1725|m
+Ile kilometrów długości ma Kanał Panamski łączący Atlantyk z Pacyfikiem?|82|km
+W którym roku Maria Skłodowska-Curie otrzymała swoją pierwszą Nagrodę Nobla (z fizyki)?|1903|r.
+Ile gatunków ptaków (w przybliżeniu) stwierdzono dotąd na terenie Polski?|470|gat.
+Ile metrów wysokości ma najwyższy znany żyjący gatunek drzewa – sekwoja Hyperion w Kalifornii?|116|m
+Ile lat trwała budowa słynnego Zamku w Malborku (od założenia do największej rozbudowy w 1406 r.)?|132|lata
+W którym roku wynaleziono pierwszą kostkę Rubika?|1974|r.
+Ile kilometrów długości ma najdłuższy łańcuch górski świata – Andy w Ameryce Południowej?|7000|km
+Ile kilometrów na godzinę wynosi rekordowa prędkość maksymalna japońskiego pociągu Shinkansen w regularnej służbie?|320|km/h
 Ile metrów nad poziomem morza ma najwyższy szczyt Afryki – Kilimandżaro?|5895|m
 Ile pierwiastków chemicznych znajduje się obecnie w układzie okresowym?|118|pierwiastków
 Ile kilometrów wynosi długość najdłuższej rzeki Afryki – Nilu?|6650|km
 W którym roku wynaleziono w Europie druk z ruchomą czcionką (Biblia Gutenberga)?|1455|r.
 W którym roku zaprezentowano na świecie pierwszego smartfona iPhone?|2007|r.
+Ile metrów nad poziomem morza ma najwyższy szczyt Ameryki Południowej – Aconcagua?|6961|m
+W którym roku odbył się pierwszy w historii lot człowieka w balonie braci Montgolfier?|1783|r.
+Ile kilometrów długości ma Wielki Mur Chiński wraz ze wszystkimi odgałęzieniami (według oficjalnych pomiarów)?|21196|km
+Ile metrów wysokości ma słynny klif Moher w Irlandii (w najwyższym punkcie)?|214|m
+W którym roku Polska po raz pierwszy wzięła udział w Konkursie Piosenki Eurowizji (Edyta Górniak)?|1994|r.
+Ile metrów wynosi średnia głębokość Morza Bałtyckiego?|52|m
+Ile ziemskich dni trwa jeden pełny obrót planety Wenus wokół własnej osi?|243|dni
+W którym roku otwarto pierwszą linię metra w Warszawie (odcinek Kabaty–Politechnika)?|1995|r.
+Ile metrów długości ma największy statek pasażerski świata (Icon of the Seas)?|365|m
+Ile stopni Celsjusza wynosi temperatura topnienia czystego złota?|1064|°C
 Ile kilometrów długości ma Kanał Sueski w Egipcie?|193|km
 Ile stopni Celsjusza wynosi temperatura topnienia czystego żelaza przy ciśnieniu atmosferycznym?|1538|°C
 W którym roku uruchomiono w Londynie pierwszą na świecie linię kolei podziemnej (metra)?|1863|r.
 Ile metrów wynosi całkowita wysokość konstrukcyjna Wiaduktu Millau we Francji do szczytu najwyższego pylonu?|343|m
 Ile kilometrów na godzinę wynosi prędkość dźwięku w suchym powietrzu w temperaturze 20 °C?|1235|km/h
+Ile kilometrów długości ma najdłuższy tunel kolejowy świata – Tunel Bazowy Świętego Gotarda w Szwajcarii?|57|km
+W którym roku podpisano Traktat z Maastricht powołujący formalnie Unię Europejską?|1992|r.
+Ile metrów nad poziomem morza wznosi się najwyższy szczyt Ameryki Północnej – Denali na Alasce?|6190|m
+Ile metrów na sekundę wynosi pierwsza prędkość kosmiczna przy powierzchni Ziemi?|7910|m/s
+W którym roku James Watt opatentował swój ulepszony silnik parowy z oddzielnym skraplaczem?|1769|r.
+Ile metrów wysokości ma słynna zapora Hoovera na rzece Kolorado w USA?|221|m
+Ile kilometrów długości ma najdłuższy na świecie most drogowo-kolejowy Danyang–Kunshan w Chinach?|165|km
+W którym roku opublikowano przełomową pracę Izaaka Newtona 'Principia Mathematica'?|1687|r.
+Ile atmosfer wynosi w przybliżeniu ciśnienie wody na dnie Rowu Mariańskiego?|1086|atm
+Ile kilogramów ważyła pierwsza sonda kosmiczna Sputnik 1 wystrzelona w 1957 roku?|84|kg
 Ile kilometrów długości ma najdłuższa linia kolejowa świata – Kolej Transsyberyjska?|9289|km
 Ile stopni Celsjusza wynosi temperatura topnienia wolframu – metalu o najwyższej temperaturze topnienia?|3422|°C
 W którym roku oficjalnie otwarto kolejowy Tunel pod kanałem La Manche (Eurotunel)?|1994|r.
 Ile maksymalnie punktów można zdobyć przy jednym podejściu do stołu w snookerze (brejk maksymalny)?|147|pkt
 Ile kilometrów wynosi średnica Ziemi mierzona na równiku?|12756|km
+W którym roku założono Europejską Organizację Badań Jądrowych CERN w Genewie?|1954|r.
+Ile kilometrów ma obwód Wielkiego Zderzacza Hadronów (LHC) w CERN?|27|km
+Ile metrów długości ma najdłuższy wiszący most świata – Most Çanakkale 1915 w Turcji (rozpiętość głównego przęsła)?|2023|m
+W którym roku rozpadł się Związek Radziecki (ZSRR)?|1991|r.
+Ile stopni Celsjusza wynosi temperatura topnienia miedzi?|1085|°C
+Ile tysięcy lat świetlnych dzieli Ziemię od centrum naszej galaktyki – Drogi Mlecznej?|26|tys. lat św.
+W którym roku odbyła się pierwsza w historii ceremonia wręczenia nagród Oscara (Amerykańskiej Akademii Filmowej)?|1929|r.
+Ile metrów nad poziomem morza ma najwyżej położona stolica świata (siedziba rządu Boliwii – La Paz)?|3640|m
+Ile kilometrów długości ma rzeka Dunaj od źródeł w Schwarzwaldzie do Morza Czarnego?|2850|km
+W którym roku uruchomiono pierwszą w historii przeglądarkę internetową WorldWideWeb (Tim Berners-Lee)?|1990|r.
 `;
-
 function shuffleQuestionOptions(qObj) {
 if (!qObj || !Array.isArray(qObj.o) || qObj.o.length < 2) return qObj;
 const pairs = qObj.o.map((text, idx) => ({ text, isCorrect: idx === qObj.c }));
@@ -535,7 +694,7 @@ const roundTitlesSpeech = {
 2: "Runda druga: Gorąca Bomba Prawda czy Fałsz",
 3: "Runda trzecia: Kto najbliżej? Szacowanie na osi liczbowej",
 4: "Runda czwarta: Odsłanianie Hasła",
-5: "Runda piąta: Postaw na milion",
+5: "Runda piąta: Postaw na sto punktów",
 6: "Runda szósta: Ryzyko i wybieranie gracza",
 7: "Runda siódma: Koło i tajne obstawianie w ciemno"
 };
@@ -547,7 +706,7 @@ r7WheelCategoriesAdults.forEach(c => { adultR7ByCat[c] = adultR7.filter(item => 
 
 const allDBs = {};
 for (let p = 1; p <= 16; p++) {
-const r3ClosestSlice = masterR3Closest.slice((p - 1) * 5, (p - 1) * 5 + 5);
+const r3ClosestSlice = masterR3Closest.slice((p - 1) * 15, (p - 1) * 15 + 15);
 if (p >= 15 && ADB && adultR1.length >= 30) {
 const offset = p - 15;
 const r7AdultPool = [];
@@ -608,7 +767,7 @@ return winner;
 // ZMIENNE BOMBY, MILIONA I TIMERÓW
 let bombTurnNum = 0, bombHolderIdx = 0, bombQuestionsAskedCount = 0, bombTotalDurationMs = 90000, bombEndTimeMs = 0, bombIsExplodedOrFinished = false;
 let bombPenaltyTicker = null, bombProgressTicker = null, bombExplodeTimeout = null, lastBombAnsKey = "", lastBombReadyKey = "";
-let milPlayerIdx = 0, milQIdx = 0, milCurrentPoints = 200, milTrapdoorTimer = null, milBettingTimeout = null;
+let milPlayerIdx = 0, milQIdx = 0, milCurrentPoints = 100, milTrapdoorTimer = null, milBettingTimeout = null;
 let lastMilHandledKey = "", lastMilReadyKey = "", lastMilTimeoutResolvedKey = "", lastMilBettingStartKey = "";
 let suspenseTimer = null, autoFlowTimer = null, r1QuestionTimer = null, r3QuestionTimer = null, r7BiddingTimer = null;
 let lastHandledStatus = "", lastSpinHandled = 0, lastSummaryReadyKey = "", lastR7BlindResolvedKey = "", lastR1ResolvedKey = "", lastR3ResolvedKey = "", lastR4FullGuessKey = "";
@@ -633,12 +792,12 @@ const activeOrder = r5Order.filter(p => activeList.includes(p));
 const curPOrd = Math.max(0, activeOrder.indexOf(r5Order[milPlayerIdx]));
 const totalQsInR5 = activeOrder.length * 5;
 const remQs = Math.max(0, totalQsInR5 - (currentQIndex[5] === -1 ? 0 : (curPOrd * 5 + milQIdx)));
-remLeftEl.innerText = `💰 RUNDA 5 (POSTAW NA MILION) | Gracz: ${r5Order[milPlayerIdx] ? getDisplayName(r5Order[milPlayerIdx]) : "--"} (Pytanie ${Math.min(5, milQIdx + 1)}/5)`;
+remLeftEl.innerText = `💰 RUNDA 5 (POSTAW NA STO PUNKTÓW) | Gracz: ${r5Order[milPlayerIdx] ? getDisplayName(r5Order[milPlayerIdx]) : "--"} (Pytanie ${Math.min(5, milQIdx + 1)}/5)`;
 remRightEl.innerText = `Pozostało w rundzie: ${remQs} z ${totalQsInR5} pytań`;
 return;
 }
-const totalMap = { 1: (allDBs[currentPool] && allDBs[currentPool][1]) ? allDBs[currentPool][1].length : 15, 3: (allDBs[currentPool] && allDBs[currentPool][3]) ? allDBs[currentPool][3].length : 5, 4: (allDBs[currentPool] && allDBs[currentPool][4]) ? allDBs[currentPool][4].length : 5, 6: (allDBs[currentPool] && allDBs[currentPool][6]) ? allDBs[currentPool][6].length : 24, 7: 16 };
-const total = totalMap[r] || 5;
+const totalMap = { 1: (allDBs[currentPool] && allDBs[currentPool][1]) ? allDBs[currentPool][1].length : 15, 3: (allDBs[currentPool] && allDBs[currentPool][3]) ? allDBs[currentPool][3].length : 15, 4: (allDBs[currentPool] && allDBs[currentPool][4]) ? allDBs[currentPool][4].length : 5, 6: (allDBs[currentPool] && allDBs[currentPool][6]) ? allDBs[currentPool][6].length : 24, 7: 16 };
+const total = totalMap[r] || 15;
 const curIdx = currentQIndex[r] !== undefined ? currentQIndex[r] : -1;
 remLeftEl.innerText = `📊 POSTĘP RUNDY ${r}: Pytanie ${curIdx < 0 ? 0 : Math.min(total, curIdx + 1)} z ${total}`;
 remRightEl.innerText = `Pozostało do końca rundy: ${curIdx < 0 ? total : Math.max(0, total - (curIdx + 1))}`;
@@ -936,13 +1095,13 @@ const activeList = getSelectedActivePlayers();
 while (pIdx < r5Order.length && !activeList.includes(r5Order[pIdx])) pIdx++;
 milPlayerIdx = pIdx;
 if (milPlayerIdx >= r5Order.length) { await triggerRoundSummary(5); return; }
-milQIdx = 0; milCurrentPoints = 200;
+milQIdx = 0; milCurrentPoints = 100;
 const player = r5Order[milPlayerIdx];
 updateRemainingCounterUI();
-statusEl.innerText = `💰 Runda 5 (Postaw na Milion - Pula ${currentPool}): Czekam aż ${getDisplayName(player)} kliknie GOTOWOŚĆ...`;
+statusEl.innerText = `💰 Runda 5 (Postaw na sto punktów - Pula ${currentPool}): Czekam aż ${getDisplayName(player)} kliknie GOTOWOŚĆ...`;
 await setDoc(doc(db, "quizGame", "state"), {
 status: "r5_mil_wait_ready", round: 5, nominated: player, question: `Przygotuj się do gry przy zapadniach: ${getDisplayName(player)}!`,
-milQNum: 1, milCurrentPts: 200, activePlayers: activeList, playerNames: playerNamesMap, speechTick: Date.now(), pool: currentPool
+milQNum: 1, milCurrentPts: 100, activePlayers: activeList, playerNames: playerNamesMap, speechTick: Date.now(), pool: currentPool
 });
 }
 
@@ -1028,7 +1187,7 @@ milTrapdoorTimer = setTimeout(dropNextTrap, 3000);
 async function finishMillionForPlayer() {
 const player = r5Order[milPlayerIdx];
 if (milCurrentPoints > 0) await changePlayerScoreDelta(player, milCurrentPoints);
-statusEl.innerText = `💰 Koniec serii Postaw na Milion dla gracza ${getDisplayName(player)}! +${milCurrentPoints} PKT!`;
+statusEl.innerText = `💰 Koniec serii Postaw na sto punktów dla gracza ${getDisplayName(player)}! +${milCurrentPoints} PKT!`;
 await updateDoc(doc(db, "quizGame", "state"), { status: "r5_mil_player_summary", nominated: player, milSavedTotal: milCurrentPoints, pointsChange: milCurrentPoints, speechTick: Date.now() });
 autoFlowTimer = setTimeout(() => { startMillionForPlayer(milPlayerIdx + 1); }, 6500);
 }
@@ -1225,7 +1384,7 @@ else if (!window.ADULT_QUIZ_DB) showError("Brak pliku baza_dorosli.js!");
 else {
 const kidsBombTotal = allOlderBombOrdered.length + extraBombOverflow.length + jasUniqueBombQuestions.length;
 const kidsMilTotal = millionStandardQ4Opts.length + millionStandardQ3Opts.length + millionStandardQ2Opts.length + millionJasQ4Opts.length + millionJasQ3Opts.length + millionJasQ2Opts.length;
-statusEl.innerText = `✅ SYSTEM GOTOWY! 16 PUL | R3 Kto Najbliżej: ${masterR3Closest.length} pytań (16x5) | Bomba: ${kidsBombTotal}+${adultBombTF.length} | Milion: ${kidsMilTotal}+${adultMilQ4.length + adultMilQ3.length + adultMilQ2.length}`;
+statusEl.innerText = `✅ SYSTEM GOTOWY! 16 PUL | R3 Kto Najbliżej: ${masterR3Closest.length} pytań (16x15) | Bomba: ${kidsBombTotal}+${adultBombTF.length} | Postaw na 100: ${kidsMilTotal}+${adultMilQ4.length + adultMilQ3.length + adultMilQ2.length}`;
 }
 
 // --- NASŁUCHIWANIE STANU GRY ---
