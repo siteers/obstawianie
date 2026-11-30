@@ -20,6 +20,9 @@ body.troll-hack-bg {
 background: #090000 !important;
 animation: hackBgFlash 0.35s infinite alternate;
 }
+body.bartus-mode-bg {
+background: radial-gradient(circle at top, #7f1d1d 0%, #2a070d 55%, #090305 100%) !important;
+}
 @keyframes hackBgFlash {
 0% { background: #140000; }
 100% { background: #3b0000; }
@@ -37,6 +40,11 @@ body.troll-hack-bg .card {
 background: #0b0000 !important; border: 3px solid #ff1e27 !important;
 box-shadow: 0 0 35px rgba(255, 30, 39, 0.85) !important;
 animation: vibrate 0.16s infinite;
+}
+body.bartus-mode-bg .card {
+background: linear-gradient(160deg, rgba(120, 16, 28, 0.96), rgba(16, 46, 32, 0.97)) !important;
+border: 3px solid var(--gold) !important;
+box-shadow: 0 0 40px rgba(255, 215, 0, 0.55) !important;
 }
 h2 { color: var(--gold); margin: 0 0 12px 0; text-transform: uppercase; font-size: 20px; letter-spacing: 1.5px; }
 body.cyber-disguise h2 { color: var(--cyan); }
@@ -58,6 +66,7 @@ margin-bottom: 8px;
 .btn-main:active { transform: scale(0.95); }
 .btn-green { background: linear-gradient(135deg, #2dc653, #15803d); color: #000; }
 .btn-blue { background: linear-gradient(135deg, #00d4ff, #0284c7); color: #000; }
+.btn-gold { background: linear-gradient(135deg, #ffd700, #f59e0b); color: #000; border-color: #fff; box-shadow: 0 0 25px rgba(255, 215, 0, 0.6); }
 .btn-cyber { background: var(--cyan) !important; color: #000 !important; border: none !important; border-radius: 10px !important; box-shadow: none !important; }
 .btn-disabled { background: #334155 !important; color: #94a3b8 !important; border-color: #64748b !important; pointer-events: none; box-shadow: none !important; opacity: 0.65; }
 .task-box { background: rgba(0,0,0,0.45); border: 1px dashed var(--gold); border-radius: 14px; padding: 15px; margin: 12px 0; font-size: 16px; line-height: 1.4; color: #f1f5f9; font-weight: bold; }
@@ -105,6 +114,10 @@ animation: vibrate 0.22s infinite;
 25% { transform: translate(-4px, 3px); }
 50% { transform: translate(4px, -3px); }
 75% { transform: translate(-4px, -3px); }
+}
+@keyframes bartusPulse {
+0%, 100% { transform: scale(1); }
+50% { transform: scale(1.05); }
 }
 .feedback { color: #ff6b6b; font-weight: 900; font-size: 14px; min-height: 20px; margin-top: 6px; }
 
@@ -165,6 +178,33 @@ background: linear-gradient(145deg, rgba(20, 83, 45, 0.95), rgba(15, 38, 28, 0.9
 border: 3px solid var(--gold); border-radius: 18px; padding: 18px 14px;
 box-shadow: 0 0 30px rgba(255, 215, 0, 0.55);
 }
+
+/* STYLE EKRANU MISJI BARTUSIA NA TELEFONACH GRACZY */
+.bartus-hero-emoji {
+font-size: 62px; margin: 4px 0 8px; display: inline-block;
+filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8));
+animation: bartusPulse 1.2s ease-in-out infinite;
+}
+.bartus-mini-list {
+display: flex; flex-direction: column; gap: 8px; margin: 12px 0 14px; text-align: left;
+}
+.bartus-mini-item {
+display: flex; align-items: center; justify-content: space-between;
+background: rgba(0, 0, 0, 0.45); border: 2px solid rgba(255, 215, 0, 0.45);
+border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 900; color: #fde68a;
+}
+.bartus-mini-item.done {
+background: rgba(22, 163, 74, 0.42); border-color: #4ade80; color: #fff;
+box-shadow: 0 0 14px rgba(45, 198, 83, 0.45);
+}
+.bartus-cheer-btn {
+width: 100%; padding: 18px 14px; border-radius: 18px; border: 3px solid #fff;
+background: linear-gradient(135deg, #ffd700 0%, #f59e0b 100%); color: #000;
+font-size: 19px; font-weight: 900; text-transform: uppercase; cursor: pointer;
+box-shadow: 0 0 28px rgba(255, 215, 0, 0.75);
+transition: transform 0.12s ease;
+}
+.bartus-cheer-btn:active { transform: scale(0.93); }
 </style>
 </head>
 <body>
@@ -322,9 +362,11 @@ let isHoldingScanner = false;
 let quizPenaltyInterval = null;
 let stage7PadTimer = null;
 
-// Zmienne dla Zmyłki Cyber-Quiz + Awatary + Atak Hakerów
+// Zmienne dla Zmyłki Cyber-Quiz + Awatary + Atak Hakerów + Misja Bartusia
 let pendingFakeAvatarB64 = "";
 let lastHackVibrateTick = 0;
+let lastBartusVibrateTick = 0;
+let lastCheerSentAt = 0;
 
 // Etap 2: Niezawodny rejestrator Web Audio WAV
 let micStream = null;
@@ -353,9 +395,11 @@ return st === "fake_idle" || st === "fake_r1_speaking" || st === "fake_r1_readin
 function applyDisguiseThemeForLogin(status) {
 const isCyber = isCyberDisguiseStatus(status);
 const isHack = status === "troll_hack";
+const isBartus = (status || "").startsWith("bartus_");
 
 document.body.classList.toggle('cyber-disguise', isCyber);
 document.body.classList.toggle('troll-hack-bg', isHack);
+document.body.classList.toggle('bartus-mode-bg', isBartus);
 
 if (isCyber || isHack) {
 document.title = "Cyber-Pad | Gracz (7 Rund + Awatary)";
@@ -390,7 +434,6 @@ if (!snap.exists()) return;
 currentState = snap.data();
 applyDisguiseThemeForLogin(currentState.status || "idle");
 if (myName) {
-// Jeśli w trakcie wyboru awatara troll przeszedł już do ataku/prawdziwej gry -> wchodzimy od razu!
 const avUi = document.getElementById('fakeAvatarSetupUI');
 if (avUi && avUi.style.display === 'block' && !isCyberDisguiseStatus(currentState.status)) {
 window.finishEnterGameView();
@@ -458,7 +501,6 @@ window.joinMission = async () => {
 myName = document.getElementById('agentSel').value;
 if (!myName) return alert("Wybierz swoje imię!");
 
-// W trybie Zmyłki Cyber-Quiz: pytamy o awatar tylko jeśli ten slot jeszcze go nie ma!
 if (currentState && isCyberDisguiseStatus(currentState.status)) {
 let hasAv = false;
 try {
@@ -492,6 +534,26 @@ if (currentState.fakeR1Answers && currentState.fakeR1Answers[myName] !== undefin
 try {
 await updateDoc(stateRef, {
 ["fakeR1Answers." + myName]: { opt: idx, ts: Date.now() }
+});
+} catch (e) {}
+};
+
+// Oklaski dla Bartusia z telefonów reszty graczy (lecą jako dymki na TV!)
+window.sendBartusCheer = async () => {
+const now = Date.now();
+if (now - lastCheerSentAt < 650) return;
+lastCheerSentAt = now;
+try { if (navigator.vibrate) navigator.vibrate(45); } catch (e) {}
+const fb = document.getElementById('feedbackMsg');
+if (fb) {
+fb.style.color = "#ffd700";
+fb.innerText = "👏 Wysłano wielkie brawa dla Bartusia na telewizor!";
+setTimeout(() => { if (fb.innerText.includes("brawa")) fb.innerText = ""; }, 1300);
+}
+try {
+await updateDoc(stateRef, {
+bartusCheerTick: now,
+bartusCheerBy: myName === "Jas" ? "Jaś" : myName
 });
 } catch (e) {}
 };
@@ -863,6 +925,64 @@ return;
 }
 }
 
+// ============================================================================
+// SPECJALNA MISJA BARTUSIA (MIĘDZY 4 A 5 RYGLEM) — EKRAN KIBICOWANIA NA TELEFONIE
+// ============================================================================
+if (status.startsWith("bartus_")) {
+const bt = currentState.bartusTasks || { t1: false, t2: false, t3: false };
+const bartusKey = "bm_" + status + "_" + Boolean(bt.t1) + "_" + Boolean(bt.t2) + "_" + Boolean(bt.t3);
+if (bartusKey === lastRenderKey) return;
+lastRenderKey = bartusKey;
+fb.innerText = "";
+
+topHdr.style.color = "var(--gold)";
+topHdr.innerText = "⭐ PRZERWANIE TRANSMISJI • MISJA BARTUSIA ⭐";
+
+if (status === "bartus_loading") {
+const bTick = currentState.bartusTick || 1;
+if (lastBartusVibrateTick !== bTick) {
+lastBartusVibrateTick = bTick;
+try { if (navigator.vibrate) navigator.vibrate([180, 90, 180, 90, 320]); } catch (e) {}
+}
+container.innerHTML = '<div class="bartus-hero-emoji">🎅📡</div>'
++ '<h2 style="font-size:22px; color:var(--gold);">TERAZ CZAS NA BARTUSIA!</h2>'
++ '<div class="bartus-box">Święty Mikołaj właśnie wysyła specjalną tajną wiadomość prosto do <b>BARTUSIA</b>!<br><br>Zawołajcie go szybko przed telewizor i zróbcie mu miejsce! 🎄</div>';
+return;
+}
+
+if (status === "bartus_video1" || status === "bartus_video2") {
+const msg = status === "bartus_video1"
+? 'Święty Mikołaj właśnie rozbił ekran i rozmawia z <b>Bartusiem</b>!<br><br>Patrzcie na telewizor i dajcie mu odpowiedzieć Mikołajowi! 🤫🎅'
+: 'Mikołaj właśnie ogłasza <b>3 specjalne zadania</b> dla Bartusia!<br><br>Słuchajcie uważnie, zaraz będziemy mu kibicować! 🌟';
+container.innerHTML = '<div class="bartus-hero-emoji">🎅🎬</div>'
++ '<h2 style="font-size:22px; color:var(--gold);">⭐ TERAZ BARTUŚ! ⭐</h2>'
++ '<div class="bartus-box">' + msg + '</div>';
+return;
+}
+
+if (status === "bartus_tasks") {
+const t1 = Boolean(bt.t1), t2 = Boolean(bt.t2), t3 = Boolean(bt.t3);
+const doneCnt = (t1 ? 1 : 0) + (t2 ? 1 : 0) + (t3 ? 1 : 0);
+container.innerHTML = '<span class="step-badge">MISJA BARTUSIA: ' + doneCnt + ' / 3</span>'
++ '<h2 style="font-size:21px; color:var(--gold);">👏 KIBICUJEMY BARTUSIOWI!</h2>'
++ '<div class="bartus-mini-list">'
++ '<div class="bartus-mini-item ' + (t1 ? 'done' : '') + '"><span>🖐️ 1. Przybij wszystkim piątki</span><span>' + (t1 ? '✅' : '⬜') + '</span></div>'
++ '<div class="bartus-mini-item ' + (t2 ? 'done' : '') + '"><span>🦘 2. 10 skoków na 1 nodze</span><span>' + (t2 ? '✅' : '⬜') + '</span></div>'
++ '<div class="bartus-mini-item ' + (t3 ? 'done' : '') + '"><span>🏋️ 3. 10 przysiadów</span><span>' + (t3 ? '✅' : '⬜') + '</span></div>'
++ '</div>'
++ '<button class="bartus-cheer-btn" onclick="window.sendBartusCheer()">👏 BIJ BRAWO BARTUSIOWI! ⭐</button>';
+return;
+}
+
+if (status === "bartus_video3") {
+container.innerHTML = '<div class="bartus-hero-emoji">🏆🎁</div>'
++ '<h2 style="font-size:22px; color:var(--gold);">BRAWO SUPER BARTUŚ!</h2>'
++ '<div class="bartus-box">Mikołaj dziękuje Bartusiowi za wykonanie wszystkich zadań!<br><br><span style="color:#4ade80;">Za chwilę cała drużyna wraca do gry na 5. Rygiel!</span></div>'
++ '<button class="bartus-cheer-btn" onclick="window.sendBartusCheer()">🎉 WYŚLIJ BRAWA NA TV! 👏</button>';
+return;
+}
+}
+
 // POWRÓT DO PRAWDZIWEGO NAGŁÓWKA MIKOŁAJKOWEGO
 topHdr.style.color = "var(--gold)";
 topHdr.innerText = "🎄 AGENT: " + myName.toUpperCase() + " 🎁";
@@ -1212,7 +1332,18 @@ await updateDoc(stateRef, { stage: 3, status: "stage3_ice", photos: {}, audioTra
 } else if (nextSt === 4) {
 await updateDoc(stateRef, { stage: 4, status: "stage4_active", stepProgress: resetProg, speechTick: Date.now() });
 } else if (nextSt === 5) {
+if (!currentState.bartusDone) {
+await updateDoc(stateRef, {
+stage: 4,
+status: "bartus_loading",
+bartusDone: false,
+bartusTasks: { t1: false, t2: false, t3: false },
+bartusTick: Date.now(),
+speechTick: Date.now()
+});
+} else {
 await updateDoc(stateRef, { stage: 5, status: "stage5_active", stepProgress: resetProg, speechTick: Date.now() });
+}
 } else if (nextSt === 6) {
 await updateDoc(stateRef, { stage: 6, status: "stage6_watch", simonLevel: 1, simonSeq: buildSmartSimonSequence(7, activeList), simonInput: [], simonMistakeBy: "", seqTick: Date.now(), speechTick: Date.now() });
 } else if (nextSt === 7) {
