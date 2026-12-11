@@ -60,8 +60,8 @@ margin-top: -0.2vw; animation: twinkle 1.6s infinite alternate;
 }
 
 #voice-bar {
-position: fixed; bottom: 0.6vw; left: 50%; transform: translateX(-50%); z-index: 950;
-opacity: 0.5; transition: 0.3s; font-size: 0.85vw; background: rgba(8, 28, 21, 0.9);
+position: fixed; bottom: 0.6vw; left: 50%; transform: translateX(-50%); z-index: 980;
+opacity: 0.45; transition: 0.3s; font-size: 0.85vw; background: rgba(8, 28, 21, 0.92);
 padding: 0.35vw 1vw; border-radius: 0.6vw; display: flex; align-items: center; gap: 0.8vw;
 border: 1px solid var(--gold);
 }
@@ -70,7 +70,7 @@ border: 1px solid var(--gold);
 #muteMusicBtn { background: var(--xmas-red); color: #fff; border: 1px solid var(--gold); border-radius: 4px; padding: 2px 8px; cursor: pointer; font-size: 0.8vw; font-weight: bold; }
 
 #snow-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
-#fireworks-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 800; display: none; background: transparent; }
+#fireworks-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 965; display: none; background: transparent; }
 
 @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.04); } 100% { transform: scale(1); } }
 @keyframes popReveal {
@@ -79,7 +79,8 @@ border: 1px solid var(--gold);
 100% { transform: scale(1) rotateY(0deg); background: var(--gold); }
 }
 
-#fullscreenBoard { display: flex; width: 100vw; height: 100vh; flex-direction: column; align-items: center; justify-content: center; position: relative; z-index: 10; }
+#fullscreenBoard { display: flex; width: 100vw; height: 100vh; flex-direction: column; align-items: center; justify-content: center; position: relative; z-index: 10; transition: transform 0.8s ease, filter 0.8s ease; }
+#fullscreenBoard.board-dimmed { transform: scale(0.92); filter: blur(4px) brightness(0.45); }
 
 /* CENTRALNA ŚWIĄTECZNA SCENA */
 .center-stage {
@@ -135,10 +136,67 @@ box-shadow: 0 0 1.4vw rgba(255, 215, 0, 0.9); text-shadow: 0 1px 0 rgba(255,255,
 .letter-box.just-unlocked { animation: popReveal 0.7s ease-out forwards; }
 
 #victory-banner {
-display: none; font-size: 1.9vw; font-weight: 900; color: var(--gold);
-text-transform: uppercase; letter-spacing: 0.18vw; margin-top: 0.8vw;
+display: none; font-size: 1.85vw; font-weight: 900; color: var(--gold);
+text-transform: uppercase; letter-spacing: 0.15vw; margin-top: 0.8vw;
 text-shadow: 0 0 1.5vw var(--gold), 0 2px 5px #000; animation: pulse 1s infinite;
 }
+
+/* ODLICZANIE DO MAPY SKARBÓW */
+#map-countdown-box {
+display: none;
+margin-top: 1vw;
+padding: 0.8vw 1.6vw;
+background: linear-gradient(135deg, rgba(155, 17, 30, 0.95), rgba(90, 10, 18, 0.98));
+border: 0.2vw solid var(--gold);
+border-radius: 1vw;
+box-shadow: 0 0 2vw rgba(255, 215, 0, 0.65);
+width: 82%;
+box-sizing: border-box;
+}
+#map-countdown-text {
+font-size: 1.15vw;
+font-weight: 900;
+color: #fff;
+letter-spacing: 0.08vw;
+text-transform: uppercase;
+margin-bottom: 0.5vw;
+text-shadow: 0 2px 4px #000;
+}
+#map-countdown-text span {
+color: var(--gold);
+font-size: 1.45vw;
+}
+.countdown-bar-bg {
+width: 100%;
+height: 0.7vw;
+background: rgba(0, 0, 0, 0.6);
+border-radius: 0.5vw;
+overflow: hidden;
+border: 1px solid rgba(255, 215, 0, 0.5);
+}
+#map-countdown-fill {
+height: 100%;
+width: 100%;
+background: linear-gradient(90deg, #ffd700, #ff9f43, #ffd700);
+transition: width 1s linear;
+}
+
+#reopen-map-btn {
+display: none;
+margin-top: 0.9vw;
+background: linear-gradient(135deg, #d4af37, #f59e0b);
+color: #2b0909;
+border: 0.18vw solid #fff;
+border-radius: 0.8vw;
+padding: 0.65vw 1.5vw;
+font-size: 1.1vw;
+font-weight: 900;
+cursor: pointer;
+text-transform: uppercase;
+box-shadow: 0 0 1.8vw rgba(255, 215, 0, 0.75);
+transition: transform 0.2s;
+}
+#reopen-map-btn:hover { transform: scale(1.05); }
 
 /* ŚWIĄTECZNE KARTY POMOCNIKÓW MIKOŁAJA W NAROŻNIKACH */
 .tv-corner {
@@ -184,6 +242,176 @@ font-size: 1.25vw; color: #cbd5e1; min-height: 1.5vw; word-break: break-all; tex
 .tv-qr-container p { font-size: 1.05vw; color: #fff; font-weight: 900; text-transform: uppercase; letter-spacing: 0.12vw; margin: 0; text-shadow: 0 2px 4px #000; max-width: 19vw; text-align: left; line-height: 1.35; }
 .tv-qr-container p span { color: var(--gold); }
 .tv-qr-container img { width: 7.5vw; height: 7.5vw; background: #fff; padding: 0.35vw; border-radius: 0.7vw; border: 0.22vw solid var(--gold); box-shadow: 0 0 1.5vw rgba(255, 215, 0, 0.4); }
+
+/* --- ZŁOTY BŁYSK PRZEJŚCIA --- */
+#map-flash-overlay {
+position: fixed;
+inset: 0;
+background: radial-gradient(circle at center, #ffffff 0%, #ffd700 55%, rgba(245, 158, 11, 0) 100%);
+z-index: 970;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.65s ease-out;
+}
+#map-flash-overlay.flash-active {
+opacity: 1;
+transition: opacity 0.08s ease-in;
+}
+
+/* --- EKRAN MAPY SKARBÓW (ROZWIJANY ZWOJ PERGAMINU) --- */
+#treasure-map-overlay {
+position: fixed;
+inset: 0;
+z-index: 945;
+display: none;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+background: radial-gradient(circle at center, rgba(12, 26, 20, 0.86) 0%, rgba(2, 8, 6, 0.96) 100%);
+opacity: 0;
+transition: opacity 0.55s ease;
+padding: 2.2vw 2vw 3.2vw 2vw;
+box-sizing: border-box;
+}
+#treasure-map-overlay.visible {
+opacity: 1;
+}
+
+.map-top-badge {
+background: linear-gradient(135deg, #7f1d1d, #450a0a);
+border: 0.2vw solid var(--gold);
+color: var(--gold);
+padding: 0.45vw 1.8vw;
+border-radius: 2vw;
+font-size: 1.25vw;
+font-weight: 900;
+letter-spacing: 0.18vw;
+text-transform: uppercase;
+box-shadow: 0 0 2vw rgba(255, 215, 0, 0.65), 0 4px 12px rgba(0, 0, 0, 0.8);
+margin-bottom: 0.8vw;
+z-index: 5;
+text-shadow: 0 2px 4px #000;
+}
+
+.map-scroll-stage {
+position: relative;
+width: 78vw;
+max-width: 112vh;
+aspect-ratio: 1.414 / 1;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+/* WAŁKI ZWOJU ROZSUWAJĄCE SIĘ NA BOKI */
+.scroll-rod {
+position: absolute;
+top: -1.2%;
+height: 102.4%;
+width: 1.6vw;
+background: linear-gradient(90deg, #451a03 0%, #b45309 30%, #fde68a 52%, #92400e 78%, #290f02 100%);
+border: 0.16vw solid var(--gold);
+border-radius: 0.8vw;
+box-shadow: 0 0 2vw rgba(255, 215, 0, 0.7), 0 0.8vw 2vw rgba(0,0,0,0.9);
+z-index: 6;
+transition: left 1.55s cubic-bezier(0.22, 1, 0.36, 1), right 1.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.scroll-rod::before, .scroll-rod::after {
+content: "";
+position: absolute;
+left: -0.25vw;
+width: 1.8vw;
+height: 1.1vw;
+background: radial-gradient(circle, #fff3b0 0%, #d4af37 65%, #78350f 100%);
+border: 0.12vw solid #fff;
+border-radius: 0.4vw;
+}
+.scroll-rod::before { top: -0.8vw; }
+.scroll-rod::after { bottom: -0.8vw; }
+
+#scroll-rod-left { left: calc(50% - 1.6vw); }
+#scroll-rod-right { right: calc(50% - 1.6vw); }
+
+.map-scroll-stage.unrolled #scroll-rod-left { left: -1.1vw; }
+.map-scroll-stage.unrolled #scroll-rod-right { right: -1.1vw; }
+
+#map-scroll-clip {
+width: 100%;
+height: 100%;
+position: relative;
+overflow: hidden;
+border-radius: 0.7vw;
+border: 0.25vw solid var(--gold);
+box-shadow: 0 0 4.5vw rgba(255, 215, 0, 0.55), 0 1.2vw 3.5vw rgba(0, 0, 0, 0.92);
+background: #e8d5b5;
+clip-path: inset(0 50% 0 50%);
+transition: clip-path 1.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.map-scroll-stage.unrolled #map-scroll-clip {
+clip-path: inset(0 0% 0 0%);
+}
+
+#treasureMapImg {
+width: 100%;
+height: 100%;
+object-fit: fill;
+display: block;
+transform-origin: 18% 82%;
+transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#treasureMapImg.zoomed-clue {
+transform: scale(1.75);
+}
+
+.map-controls-bar {
+margin-top: 0.85vw;
+display: flex;
+gap: 1vw;
+align-items: center;
+z-index: 10;
+}
+.map-ctrl-btn {
+background: linear-gradient(135deg, rgba(20, 54, 38, 0.95), rgba(8, 28, 21, 0.98));
+color: var(--gold);
+border: 0.16vw solid var(--gold);
+border-radius: 0.7vw;
+padding: 0.5vw 1.2vw;
+font-size: 0.95vw;
+font-weight: 900;
+cursor: pointer;
+text-transform: uppercase;
+letter-spacing: 0.06vw;
+box-shadow: 0 0 1.2vw rgba(0, 0, 0, 0.7);
+transition: all 0.2s;
+}
+.map-ctrl-btn:hover {
+background: var(--gold);
+color: #1b0707;
+transform: scale(1.04);
+}
+.map-ctrl-btn.primary {
+background: linear-gradient(135deg, var(--xmas-red), #9b111e);
+color: #fff;
+}
+.map-ctrl-btn.primary:hover {
+background: #ff4d4d;
+color: #fff;
+}
+
+#map-missing-fallback {
+display: none;
+position: absolute;
+inset: 0;
+background: rgba(20, 14, 8, 0.92);
+color: var(--gold);
+flex-direction: column;
+align-items: center;
+justify-content: center;
+text-align: center;
+padding: 2vw;
+font-size: 1.2vw;
+gap: 1vw;
+}
 </style>
 </head>
 <body>
@@ -191,6 +419,9 @@ font-size: 1.25vw; color: #cbd5e1; min-height: 1.5vw; word-break: break-all; tex
 <div id="audio-overlay">
 <button id="audio-btn" onclick="initAudio()">🎅 KLIKNIJ, ABY URUCHOMIĆ ŚWIĄTECZNĄ GRĘ, DZWONECZKI I LEKTORA 🎄</button>
 </div>
+
+<!-- ZŁOTY BŁYSK PRZEJŚCIA -->
+<div id="map-flash-overlay"></div>
 
 <!-- SZNUR LAMPEK CHOINKOWYCH -->
 <div class="christmas-lights">
@@ -210,6 +441,29 @@ font-size: 1.25vw; color: #cbd5e1; min-height: 1.5vw; word-break: break-all; tex
 
 <canvas id="snow-canvas"></canvas>
 <canvas id="fireworks-canvas"></canvas>
+
+<!-- OVERLAY Z ROZWIJANĄ MAPĄ SKARBÓW -->
+<div id="treasure-map-overlay">
+<div class="map-top-badge">🗺️ TAJNA MAPA SKARBÓW • WSKAZÓWKA MIKOŁAJA 🏴‍☠️</div>
+
+<div class="map-scroll-stage" id="mapScrollStage">
+<div class="scroll-rod" id="scroll-rod-left"></div>
+<div id="map-scroll-clip">
+<img id="treasureMapImg" src="mapa_skarbow.jpg" alt="Mapa Skarbów Pafos" onerror="handleMapImgError()">
+<div id="map-missing-fallback">
+<div>⚠️ Nie znaleziono pliku <b>mapa_skarbow.jpg</b> w folderze z grą!</div>
+<div style="font-size:0.95vw; color:#fff;">Zapisz wygenerowaną mapę jako <b>mapa_skarbow.jpg</b> obok pliku HTML lub wczytaj ją ręcznie poniżej:</div>
+<input type="file" accept="image/*" onchange="loadManualMap(event)" style="color:#fff; font-size:0.95vw;">
+</div>
+</div>
+<div class="scroll-rod" id="scroll-rod-right"></div>
+</div>
+
+<div class="map-controls-bar">
+<button class="map-ctrl-btn primary" id="zoomMapBtn" onclick="toggleMapZoom()">🔍 Przybliż wskazówkę (Stary Pomost)</button>
+<button class="map-ctrl-btn" onclick="hideTreasureMapOverlayOnly()">🎄 Wróć do hasła</button>
+</div>
+</div>
 
 <div id="fullscreenBoard">
 <!-- NAROŻNE PANELE AGENTÓW -->
@@ -264,6 +518,15 @@ font-size: 1.25vw; color: #cbd5e1; min-height: 1.5vw; word-break: break-all; tex
 
 <div id="victory-banner">🎄 WESOŁYCH ŚWIĄT! NIESPODZIANKA ODKRYTA! ✈️☀️</div>
 
+<div id="map-countdown-box">
+<div id="map-countdown-text">🗺️ TAJNA MAPA SKARBÓW POJAWI SIĘ ZA: <span id="map-sec">10</span> s...</div>
+<div class="countdown-bar-bg">
+<div id="map-countdown-fill"></div>
+</div>
+</div>
+
+<button id="reopen-map-btn" onclick="showTreasureMap(false)">🗺️ POKAŻ MAPĘ SKARBÓW</button>
+
 <div class="tv-qr-container" id="qrBox">
 <p>🎁 <span>Zeskanuj kod telefonem</span>, rozwiązuj świąteczne zagadki i odpakowuj kolejne litery prezentu!</p>
 <img id="qrLoginTv" src="" alt="Ładowanie QR...">
@@ -284,7 +547,7 @@ winSound.volume = 0.95;
 const fanfareSound = new Audio("https://assets.mixkit.co/active_storage/sfx/2019/2019-preview.mp3");
 fanfareSound.volume = 1.0;
 
-// --- LEKKI SILNIK PADAJĄCEGO ŚNIEGU W TLE (35 PŁATKÓW = ZERO LAGÓW) ---
+// --- LEKKI SILNIK PADAJĄCEGO ŚNIEGU W TLE ---
 const snowCanvas = document.getElementById('snow-canvas');
 const snowCtx = snowCanvas.getContext('2d');
 let snowflakes = [];
@@ -327,7 +590,7 @@ requestAnimationFrame(animateSnow);
 }
 animateSnow();
 
-// --- LEKTOR PL-PL ---
+// --- LEKTOR PL-PL (Z ZABEZPIECZENIEM POD SAFARI) ---
 let selectedPlVoice = null;
 let speechSafetyTimer = null;
 let utteranceQueue = [];
@@ -378,6 +641,7 @@ if (onDoneCallback) setTimeout(onDoneCallback, 1500);
 return;
 }
 window.speechSynthesis.cancel();
+if (window.speechSynthesis.paused) window.speechSynthesis.resume();
 
 let cleanText = textToRead.replace(/:\s*$/, "").replace(/:/g, ", ") + " ... ,";
 const utter = new SpeechSynthesisUtterance(cleanText);
@@ -405,7 +669,7 @@ speechSafetyTimer = setTimeout(finishOnce, estMs);
 window.speechSynthesis.speak(utter);
 }
 
-// --- ŚWIĄTECZNY SYNTEZATOR DZWONECZKÓW (JINGLE BELLS CHIMES) W TLE ---
+// --- ŚWIĄTECZNY SYNTEZATOR DZWONECZKÓW ---
 let audioCtx = null;
 let bgMasterGain = null;
 let musicInterval = null;
@@ -502,6 +766,27 @@ gain.connect(audioCtx.destination);
 whiteNoise.start(now);
 }
 
+/* MAGICZNY AKORD ROZWIJANIA MAPY SKARBÓW */
+function playMapUnrollSound() {
+if (!audioCtx) return;
+if (audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
+const notes = [392.00, 493.88, 587.33, 783.99, 987.77, 1174.66];
+notes.forEach((freq, idx) => {
+const now = audioCtx.currentTime + idx * 0.11;
+const osc = audioCtx.createOscillator();
+const gain = audioCtx.createGain();
+osc.type = "triangle";
+osc.frequency.setValueAtTime(freq, now);
+gain.gain.setValueAtTime(0.001, now);
+gain.gain.linearRampToValueAtTime(0.24, now + 0.03);
+gain.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+osc.start(now);
+osc.stop(now + 1.15);
+});
+}
+
 function playGrandFanfareSequence() {
 fanfareSound.currentTime = 0;
 fanfareSound.play().catch(()=>{});
@@ -570,7 +855,7 @@ s.play().then(() => { s.pause(); s.currentTime = 0; }).catch(()=>{});
 });
 };
 
-// --- ZOPTYMALIZOWANY SILNIK FAJERWERKÓW (BEZ LAGÓW) ---
+// --- SILNIK FAJERWERKÓW ---
 const fwCanvas = document.getElementById('fireworks-canvas');
 const fwCtx = fwCanvas.getContext('2d');
 let fwParticles = [];
@@ -681,6 +966,158 @@ fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
 fwCanvas.style.display = 'none';
 }
 
+// --- OBSŁUGA PRZEJŚCIA I MAPY SKARBÓW ---
+let mapRevealTimeout = null;
+let mapWarnTimeout = null;
+let mapCountdownInterval = null;
+let isMapZoomed = false;
+
+function triggerGoldenFlash() {
+const flash = document.getElementById('map-flash-overlay');
+flash.classList.add('flash-active');
+setTimeout(() => {
+flash.classList.remove('flash-active');
+}, 140);
+}
+
+window.showTreasureMap = function(withVoiceAnnouncement = true) {
+const overlay = document.getElementById('treasure-map-overlay');
+const scrollStage = document.getElementById('mapScrollStage');
+const board = document.getElementById('fullscreenBoard');
+const countdownBox = document.getElementById('map-countdown-box');
+const reopenBtn = document.getElementById('reopen-map-btn');
+
+countdownBox.style.display = 'none';
+reopenBtn.style.display = 'inline-block';
+
+triggerGoldenFlash();
+playMapUnrollSound();
+
+board.classList.add('board-dimmed');
+scrollStage.classList.remove('unrolled');
+overlay.style.display = 'flex';
+
+requestAnimationFrame(() => {
+requestAnimationFrame(() => {
+overlay.classList.add('visible');
+setTimeout(() => {
+scrollStage.classList.add('unrolled');
+}, 120);
+});
+});
+
+if (withVoiceAnnouncement) {
+setTimeout(() => {
+speakPolishText("Oto tajna mapa skarbów! Spójrzcie na wskazówkę przy Starym Pomoście!");
+}, 1400);
+}
+};
+
+window.hideTreasureMapOverlayOnly = function() {
+const overlay = document.getElementById('treasure-map-overlay');
+const board = document.getElementById('fullscreenBoard');
+overlay.classList.remove('visible');
+board.classList.remove('board-dimmed');
+setTimeout(() => {
+overlay.style.display = 'none';
+}, 500);
+};
+
+function resetTreasureMapSequence() {
+clearTimeout(mapRevealTimeout);
+clearTimeout(mapWarnTimeout);
+clearInterval(mapCountdownInterval);
+
+document.getElementById('map-countdown-box').style.display = 'none';
+document.getElementById('reopen-map-btn').style.display = 'none';
+
+const overlay = document.getElementById('treasure-map-overlay');
+const scrollStage = document.getElementById('mapScrollStage');
+const board = document.getElementById('fullscreenBoard');
+const img = document.getElementById('treasureMapImg');
+
+overlay.classList.remove('visible');
+overlay.style.display = 'none';
+scrollStage.classList.remove('unrolled');
+board.classList.remove('board-dimmed');
+
+isMapZoomed = false;
+img.classList.remove('zoomed-clue');
+document.getElementById('zoomMapBtn').innerText = "🔍 Przybliż wskazówkę (Stary Pomost)";
+}
+
+window.toggleMapZoom = function() {
+const img = document.getElementById('treasureMapImg');
+const btn = document.getElementById('zoomMapBtn');
+isMapZoomed = !isMapZoomed;
+if (isMapZoomed) {
+img.classList.add('zoomed-clue');
+btn.innerText = "🗺️ Oddal całą mapę";
+} else {
+img.classList.remove('zoomed-clue');
+btn.innerText = "🔍 Przybliż wskazówkę (Stary Pomost)";
+}
+};
+
+window.handleMapImgError = function() {
+document.getElementById('treasureMapImg').style.display = 'none';
+document.getElementById('map-missing-fallback').style.display = 'flex';
+};
+
+window.loadManualMap = function(event) {
+const file = event.target.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = function(e) {
+const img = document.getElementById('treasureMapImg');
+img.src = e.target.result;
+img.style.display = 'block';
+document.getElementById('map-missing-fallback').style.display = 'none';
+};
+reader.readAsDataURL(file);
+};
+
+function start10SecMapCountdown() {
+clearTimeout(mapRevealTimeout);
+clearTimeout(mapWarnTimeout);
+clearInterval(mapCountdownInterval);
+
+const box = document.getElementById('map-countdown-box');
+const secSpan = document.getElementById('map-sec');
+const fill = document.getElementById('map-countdown-fill');
+
+let secondsLeft = 10;
+secSpan.innerText = secondsLeft;
+fill.style.transition = 'none';
+fill.style.width = '100%';
+box.style.display = 'block';
+
+requestAnimationFrame(() => {
+requestAnimationFrame(() => {
+fill.style.transition = 'width 10s linear';
+fill.style.width = '0%';
+});
+});
+
+mapCountdownInterval = setInterval(() => {
+secondsLeft--;
+if (secondsLeft > 0) {
+secSpan.innerText = secondsLeft;
+} else {
+secSpan.innerText = "0";
+clearInterval(mapCountdownInterval);
+}
+}, 1000);
+
+mapWarnTimeout = setTimeout(() => {
+speakPolishText("Uwaga! Mikołaj przesyła tajną mapę skarbów! Patrzcie uważnie na ekran!");
+}, 6800);
+
+mapRevealTimeout = setTimeout(() => {
+showTreasureMap(true);
+}, 10000);
+}
+
 // --- LOGIKA GRY ŚWIĄTECZNEJ ---
 window.onload = () => {
 const baseHref = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
@@ -765,10 +1202,11 @@ victoryCelebrated = true;
 isBgMusicPlaying = false;
 startFireworks();
 startVictoryFanfareLoop();
+start10SecMapCountdown();
 const fullSentence = phraseWords.join(" ");
 setTimeout(() => {
 speakPolishText(`Wesołych Świąt! Wszystkie zagadki rozwiązane! Wasza świąteczna niespodzianka to: ${fullSentence}!`);
-}, 1500);
+}, 1200);
 }
 } else {
 victoryCelebrated = false;
@@ -777,6 +1215,7 @@ vicBanner.style.display = 'none';
 qrBox.style.display = 'flex';
 stopFireworks();
 stopVictoryFanfareLoop();
+resetTreasureMapSequence();
 isBgMusicPlaying = true;
 }
 
